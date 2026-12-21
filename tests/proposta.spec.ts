@@ -181,11 +181,11 @@ test("modos de comparação: visão geral, completa e diferenças (reversível)"
   await page.getByRole("radio", { name: "Comparação completa" }).click();
   await expect(linhas(page)).toHaveCount(11);
   await page.getByRole("radio", { name: "Mostrar diferenças" }).click();
-  await expect(linhas(page)).toHaveCount(8);
+  await expect(linhas(page)).toHaveCount(9);
   await expect(page.locator(".cmp__body [data-linha='fotos']")).toHaveCount(0);
   await expect(page.locator(".cmp__body [data-linha='ia']")).toHaveCount(0);
-  await expect(page.locator(".cmp__body [data-linha='trafego']")).toHaveCount(0);
-  await expect(page.locator(".planos__estado")).toContainText("Tráfego pago");
+  await expect(page.locator(".cmp__body [data-linha='trafego']")).toHaveCount(1);
+  await expect(page.locator(".planos__estado")).toContainText("Fotos e gravações e IA na produção");
   await page.getByRole("button", { name: "Mostrar tudo" }).click();
   await expect(linhas(page)).toHaveCount(11);
   await page.getByRole("radio", { name: "Visão geral" }).click();

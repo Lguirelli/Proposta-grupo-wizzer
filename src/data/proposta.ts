@@ -150,10 +150,10 @@ export const COMPARACAO: LinhaComparacao[] = [
     geral: false,
     valores: {
       basico: { destaque: "Sob orçamento" },
-      profissional: { destaque: "Sob orçamento" },
-      estrategico: { destaque: "Sob orçamento" },
+      profissional: { destaque: "Gestão mensal" },
+      estrategico: { destaque: "Gestão mensal e campanhas" },
     },
-    detalhe: "Gestão de anúncios pagos, orçada à parte conforme a campanha. A verba dos anúncios não está incluída na mensalidade.",
+    detalhe: "Gestão de anúncios pagos para os empreendimentos. No Básico, esse serviço é orçado à parte. A verba dos anúncios não está incluída na mensalidade.",
   },
 ];
 
