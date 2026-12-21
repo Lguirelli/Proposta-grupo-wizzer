@@ -11,16 +11,16 @@ export interface Plano {
   nome: string;
   mensalidade: number;
   visitasSemana: number;
-  artesMes: number;
+  artesSemana: number;
   videosMes: number;
   /** Para que momento o plano serve: o argumento de escolha, sem alterar o que ele entrega. */
   foco: string;
 }
 
 export const PLANOS: Plano[] = [
-  { id: "basico", nome: "Básico", mensalidade: 3200, visitasSemana: 1, artesMes: 4, videosMes: 2, foco: "Para manter os empreendimentos presentes nas redes, com registro constante da obra." },
-  { id: "profissional", nome: "Profissional", mensalidade: 4100, visitasSemana: 2, artesMes: 6, videosMes: 3, foco: "Para quando o time comercial precisa de material novo e apoio nas reuniões todo mês." },
-  { id: "estrategico", nome: "Estratégico", mensalidade: 5000, visitasSemana: 3, artesMes: 8, videosMes: 4, foco: "Para períodos de lançamento, com marketing e vendas planejados juntos." },
+  { id: "basico", nome: "Básico", mensalidade: 3200, visitasSemana: 1, artesSemana: 4, videosMes: 2, foco: "Para manter os empreendimentos presentes nas redes, com registro constante da obra." },
+  { id: "profissional", nome: "Profissional", mensalidade: 4100, visitasSemana: 2, artesSemana: 6, videosMes: 3, foco: "Para quando o time comercial precisa de material novo e apoio nas reuniões todo mês." },
+  { id: "estrategico", nome: "Estratégico", mensalidade: 5000, visitasSemana: 3, artesSemana: 8, videosMes: 4, foco: "Para períodos de lançamento, com marketing e vendas planejados juntos." },
 ];
 
 export const PLANO_IDS = PLANOS.map((p) => p.id);
@@ -77,8 +77,8 @@ export const COMPARACAO: LinhaComparacao[] = [
     id: "artes",
     servico: "Artes e design",
     geral: true,
-    valores: porPlano((p) => ate(p.artesMes, "por mês")),
-    detalhe: "Peças para redes sociais, campanhas digitais, apresentações e impressos. Até duas rodadas de ajustes por material. Entregas do mês não acumulam.",
+    valores: porPlano((p) => ate(p.artesSemana, "por semana")),
+    detalhe: "Peças para redes sociais, campanhas digitais, apresentações e impressos. Até duas rodadas de ajustes por material. As peças de uma semana não passam para a seguinte.",
   },
   {
     id: "videos",
@@ -212,7 +212,7 @@ export const SERVICOS: Servico[] = [
     id: "artes",
     nome: "Artes e design",
     resumo: "Peças gráficas para redes sociais, campanhas digitais e apresentações.",
-    detalhe: "Também cobre materiais impressos. A quantidade mensal varia de 4 a 8 peças, conforme o plano.",
+    detalhe: "Também cobre materiais impressos. A quantidade varia de 4 a 8 peças por semana, conforme o plano.",
     figura: "pranchas",
     desenho: "Desenho de pranchas de layout empilhadas, cada uma com uma composição diferente.",
   },

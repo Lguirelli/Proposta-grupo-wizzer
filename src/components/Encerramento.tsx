@@ -89,7 +89,7 @@ export function Encerramento({ plano, escolher }: Props) {
                   <div>
                     <dt>Artes</dt>
                     <dd>
-                      até {p.artesMes}<span> por mês</span>
+                      até {p.artesSemana}<span> por semana</span>
                     </dd>
                   </div>
                   <div>
