@@ -2,7 +2,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useRef } from "react";
 import { CAMPANHAS, PLANOS, reais } from "../data/proposta";
 import { HairlineFigure } from "./HairlineFigure";
-import { Icone } from "./Icone";
 
 const menor = Math.min(...PLANOS.map((p) => p.mensalidade));
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -62,14 +61,6 @@ export function Hero() {
             Produção de conteúdo, materiais para vendas e apoio às campanhas, com três opções de atendimento.
           </motion.p>
           </div>
-          <motion.div className="hero__acoes" {...ent(0.9)}>
-            <a href="#servicos" className="btn btn--light">
-              Conhecer os serviços
-            </a>
-            <a href="#planos" className="btn btn--ghost">
-              Comparar planos
-            </a>
-          </motion.div>
         </div>
       </motion.div>
 
@@ -77,17 +68,14 @@ export function Hero() {
         <li>
           <p className="hero__fato-t">A partir de {reais(menor)} por mês</p>
           <p className="hero__fato-d">Três planos com visitas, artes e vídeos definidos.</p>
-          <a href="#planos" className="link-seta">Ver os planos<Icone nome="arrow_forward" /></a>
         </li>
         <li>
           <p className="hero__fato-t">Remoto e presencial</p>
           <p className="hero__fato-d">Visitas agendadas conforme o trabalho do período.</p>
-          <a href="#atendimento" className="link-seta">Como funciona<Icone nome="arrow_forward" /></a>
         </li>
         <li>
           <p className="hero__fato-t">Campanhas sob demanda</p>
           <p className="hero__fato-d">Produção adicional {CAMPANHAS.itens[0].precoPrefixo} {CAMPANHAS.itens[0].preco}, sempre com aprovação prévia.</p>
-          <a href="#campanhas" className="link-seta">Ver opções<Icone nome="arrow_forward" /></a>
         </li>
       </motion.ul>
     </section>

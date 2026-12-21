@@ -95,7 +95,7 @@ export function HairlineFigure({ nome, rotulo, valor, legenda, ler, montar = tru
 
   return (
     <figure className={`hl ${className}`}>
-      <div ref={stage} className="hl__stage" data-hairline={nome} data-hairline-theme="dark" role="img" aria-label={rotulo} />
+      <div ref={stage} className="hl__stage" data-hairline={nome} data-hairline-theme="light" role="img" aria-label={rotulo} />
       {canto && (
         <figcaption className="hl__cap" aria-hidden="true">
           {canto}

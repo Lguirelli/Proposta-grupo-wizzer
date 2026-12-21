@@ -5,8 +5,6 @@ import { Capitulo } from "./components/Capitulo";
 import { Condicoes } from "./components/Condicoes";
 import { Encerramento } from "./components/Encerramento";
 import { Extras } from "./components/Extras";
-import { Footer } from "./components/Footer";
-import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Indicador } from "./components/Indicador";
 import { Planos } from "./components/Planos";
@@ -19,8 +17,6 @@ export default function App() {
   useReveal();
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#conteudo" className="pular">Pular para o conteúdo</a>
-      <Header />
       <Indicador />
       <main id="conteudo">
         <Hero />
@@ -32,7 +28,6 @@ export default function App() {
         <Capitulo id="condicoes" tom="a"><Condicoes /></Capitulo>
         <Capitulo id="encerramento" tom="b"><Encerramento plano={plano} escolher={escolher} /></Capitulo>
       </main>
-      <Footer />
     </MotionConfig>
   );
 }

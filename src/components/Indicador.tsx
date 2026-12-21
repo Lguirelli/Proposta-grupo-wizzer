@@ -6,7 +6,8 @@ const ignorar = (el: Element | null) =>
 
 /**
  * Índice de capítulos, como num deck: fixo à direita no desktop, barra de
- * progresso no celular. Setas ← e → (fora de controles) avançam e voltam capítulos.
+ * progresso no celular. Não leva a lugar nenhum por clique: a
+ * apresentação avança pela rolagem e pelas teclas → / Page Down (e volta com ← / Page Up).
  */
 export function Indicador() {
   const [ativo, setAtivo] = useState(0);
@@ -36,7 +37,7 @@ export function Indicador() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || ignorar(document.activeElement)) return;
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      const d = e.key === "ArrowRight" || e.key === "PageDown" ? 1 : e.key === "ArrowLeft" || e.key === "PageUp" ? -1 : 0;
       if (!d) return;
       const alvo = CAPITULOS[Math.min(CAPITULOS.length - 1, Math.max(0, ativo + d))];
       e.preventDefault();
@@ -48,14 +49,14 @@ export function Indicador() {
 
   return (
     <>
-      <nav className="ind" aria-label="Capítulos da apresentação">
+      <nav className="ind" aria-label="Capítulos da apresentação: use as setas ← e → para avançar e voltar">
         <ol>
           {CAPITULOS.map((c, i) => (
             <li key={c.id}>
-              <a href={`#${c.id}`} className={i === ativo ? "is-on" : ""} aria-current={i === ativo ? "step" : undefined}>
+              <span className={`ind__i${i === ativo ? " is-on" : ""}`} aria-current={i === ativo ? "step" : undefined}>
                 <span className="ind__n">{String(i + 1).padStart(2, "0")}</span>
                 <span className="ind__t">{c.nome}</span>
-              </a>
+              </span>
             </li>
           ))}
         </ol>

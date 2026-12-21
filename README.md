@@ -49,3 +49,15 @@ Material Symbols Outlined (Google Fonts, Apache 2.0), peso 300, baixados para `s
 ## Tecnologia
 
 Vite 5, React 18, TypeScript, Motion (`motion/react`) para transições, CSS com variáveis, container queries e media queries.
+
+## Apresentação
+
+A página funciona como uma apresentação: não tem cabeçalho, rodapé nem botões que saltam para seções. Avance rolando ou com → / Page Down, volte com ← / Page Up. O índice 01–08 à direita mostra o capítulo atual.
+
+## Tipografia
+
+O par é Neue Haas Grotesk (títulos e interface) com Reckless (texto). As duas são fontes comerciais. A página as usa pelo nome quando estão instaladas no computador ou licenciadas e servidas pelo projeto. Sem elas, entram Inter Tight e Newsreader (Google Fonts, OFL), que já vêm em `public/fonts`.
+
+## Créditos
+
+Ilustrações desenhadas para esta proposta com o motor Hairline (Lucas Markes). Nenhum desenho representa um empreendimento da Wizzer. Ícones: Material Symbols, Google Fonts (Apache 2.0).

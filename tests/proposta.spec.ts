@@ -36,7 +36,7 @@ async function semOverflow(page: Page) {
     document.querySelectorAll<HTMLElement>("main *, header *, footer *").forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return;
-      if (el.closest(".hl, .hero__media, .rodape__foto, .servicos__foto, .camp__faixa, .ext__foto, .atend__bloco--presencial, .fim__tira")) return;
+      if (el.closest(".hl, .hero__media, .servicos__foto, .camp__faixa, .ext__foto, .atend__bloco--presencial, .fim__tira")) return;
       if (r.right > vw + 1 || r.left < -1) fora.push(`${el.tagName.toLowerCase()}.${el.className}`.slice(0, 80));
     });
     return { vw, sw, fora: fora.slice(0, 8) };
@@ -312,51 +312,20 @@ test("copiar resumo: feedback de erro quando o navegador recusa", async ({ page 
 /* navegação                                                           */
 /* ------------------------------------------------------------------ */
 
-test("links do menu e botão persistente levam às seções", async ({ page }) => {
+test("apresentação: sem cabeçalho, rodapé ou links de salto; teclado avança e volta capítulos", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  for (const [rot, id] of [["Serviços", "servicos"], ["Atendimento", "atendimento"], ["Projetos extras", "extras"], ["Condições", "condicoes"], ["Planos", "planos"]]) {
-    // depois de navegar, o cabeçalho se recolhe; parte-se do topo para clicar no menu
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.locator(".hdr")).toBeInViewport();
-    await page.locator(".hdr__nav").getByRole("link", { name: rot, exact: true }).click();
+  await expect(page.locator("header, footer, .hdr, .rodape")).toHaveCount(0);
+  await expect(page.locator("a[href^='#']")).toHaveCount(0);
+  await expect(page.locator(".ind a")).toHaveCount(0);
+  await page.locator("body").click({ position: { x: 5, y: 5 } });
+  for (const id of ["servicos", "atendimento", "planos"]) {
+    await page.keyboard.press("ArrowRight");
     await expect(page.locator(`#${id}`)).toBeInViewport();
+    await expect(page.locator(".ind__i.is-on .ind__t")).toHaveText(/\S/);
   }
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.85));
-  await page.mouse.wheel(0, -300); // o cabeçalho volta ao rolar para cima
-  await page.locator(".hdr__cta").click();
-  await expect(page.locator("#planos")).toBeInViewport();
-});
-
-test("navegação móvel: abre, navega, fecha com Escape", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  const menu = page.locator(".hdr__menu");
-  await menu.click();
-  await expect(menu).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("#menu-movel")).toBeVisible();
-  await expect(page.locator("#menu-movel a").first()).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(page.locator("#menu-movel")).toBeHidden();
-  await expect(menu).toBeFocused();
-  await menu.click();
-  await page.locator("#menu-movel").getByRole("link", { name: "Projetos extras" }).click();
-  await expect(page.locator("#menu-movel")).toBeHidden();
-  await expect(page.locator("#extras")).toBeInViewport();
-  // botão compacto de comparação continua acessível no celular
-  await page.mouse.wheel(0, -300);
-  await page.locator(".hdr__cta").click();
-  await expect(page.locator("#planos")).toBeInViewport();
-});
-
-test("todos os links internos têm destino", async ({ page }) => {
-  await page.goto("/");
-  const quebrados = await page.evaluate(() =>
-    Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href^='#']"))
-      .map((a) => a.getAttribute("href")!)
-      .filter((h) => h.length > 1 && !document.querySelector(h)),
-  );
-  expect(quebrados).toEqual([]);
+  await page.keyboard.press("PageUp");
+  await expect(page.locator("#atendimento")).toBeInViewport();
   // nenhum contato inventado
   const externos = await page.locator("a[href^='mailto:'], a[href^='tel:'], a[href*='wa.me']").count();
   expect(externos).toBe(0);
@@ -495,10 +464,7 @@ test("acessibilidade básica: um h1, títulos em todas as seções, foco visíve
   );
   expect(semTitulo).toEqual([]);
   await page.keyboard.press("Tab");
-  await expect(page.locator(".pular")).toBeFocused();
-  const outline = await page.locator(".pular").evaluate((e) => e.getBoundingClientRect().top);
-  expect(outline).toBeGreaterThanOrEqual(0);
-  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
   const foco = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
   expect(foco).not.toBe("none");
 });

@@ -13,6 +13,15 @@
  *
  * Paint order is worked out once from the rest pose: a solid under another,
  * or behind it, is painted first (rule 06).
+ *
+ * Drawing hierarchy, so a figure reads at a glance (the construction style of
+ * an architect's sheet): every piece has a level. 1 is structure (slabs,
+ * plates, frames), drawn in the darkest, widest stroke; 2 is a part; 3 is a
+ * detail (mullions, text lines, joints), the faintest. Lines (`linha`) are
+ * strokes in space that belong to a group and move with it, for detail no
+ * solid should carry. Behind everything run the construction lines: the
+ * footprint's edges extended across the whole frame, and the axes and level of
+ * the group marked, in the accent, which follow the pointer.
  */
 (() => {
   const {
@@ -22,23 +31,62 @@
 
   const STEP = 45, E = 1e-3;
 
-  const caixa = (x0, y0, x1, y1, z0, z1, r = 1.6) => ({ t: "c", b: [x0, y0, x1, y1], z: [z0, z1], r });
-  const cil = (cx, cy, R, z0, z1) => ({ t: "o", b: [cx - R, cy - R, cx + R, cy + R], c: [cx, cy], R, z: [z0, z1] });
+  const caixa = (x0, y0, x1, y1, z0, z1, r = 1.6, nv = 2) => ({ t: "c", b: [x0, y0, x1, y1], z: [z0, z1], r, nv });
+  const cil = (cx, cy, R, z0, z1, nv = 2) => ({ t: "o", b: [cx - R, cy - R, cx + R, cy + R], c: [cx, cy], R, z: [z0, z1], nv });
+  /** A stroke through points [x, y, z]. Its footprint is the points' box, kept a hair thick so paint order can place it. */
+  const linha = (pts, nv = 3) => {
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), zs = pts.map((q) => q[2]);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys);
+    return { t: "l", pts, b: [x0, y0, Math.max(...xs, x0 + 0.04), Math.max(...ys, y0 + 0.04)], z: [Math.min(...zs), Math.max(...zs)], nv };
+  };
+  /** Re-level pieces: nivel(2, caixa(...), ...) */
+  const nivel = (nv, ...ps) => ps.map((p) => ({ ...p, nv }));
   const guia = (x0, y0, x1, y1, z = 0, r = 4) => ({ t: "g", b: [x0, y0, x1, y1], z: [z, z], r });
 
-  /** A tower of n floors: each floor a slab that overhangs and a recessed body; the top floors step back. */
+  /**
+   * A tower of n floors, each built of parts: a slab that overhangs (structure),
+   * a recessed glazed body (part), mullions on the two faces the camera sees
+   * (detail), and a plant room on the roof. The top floors step back.
+   * o: { ov, recuo, laje, passo (mullion spacing), cobertura (roof plant, default true) }
+   */
   function torre(x0, y0, w, d, n, fh, z = 0, o = {}) {
-    const ov = o.ov ?? 1.2, recuo = o.recuo ?? 0, sl = o.laje ?? 1;
+    const ov = o.ov ?? 1.2, recuo = o.recuo ?? 0, sl = o.laje ?? 1, passo = o.passo ?? 3.4;
     const out = [];
+    let topo = null;
     for (let i = 0; i < n; i++) {
       const back = recuo && i >= n - recuo ? (i - (n - recuo) + 1) * 1.6 : 0;
       const a = x0 + back * 0.4, b = y0 + back * 0.4, c = x0 + w - back, e = y0 + d - back * 0.6;
       const zi = z + i * fh;
-      out.push(caixa(a - ov, b - ov, c + ov, e + ov, zi, zi + sl, 1.4));
-      out.push(caixa(a, b, c, e, zi + sl, zi + fh, 1.2));
+      out.push(caixa(a - ov, b - ov, c + ov, e + ov, zi, zi + sl, 1.4, 1));
+      out.push(caixa(a, b, c, e, zi + sl, zi + fh, 1.2, 2));
+      out.push(...montantes(a, b, c, e, zi + sl, zi + fh, passo));
+      topo = [a, b, c, e, zi + fh];
+    }
+    if (o.cobertura !== false && topo) {
+      const [a, b, c, e, zt] = topo, ww = c - a, dd = e - b;
+      out.push(caixa(a - ov, b - ov, c + ov, e + ov, zt, zt + sl, 1.4, 1));
+      out.push(caixa(a + ww * 0.25, b + dd * 0.25, a + ww * 0.62, b + dd * 0.7, zt + sl, zt + sl + fh * 0.45, 0.8, 3));
     }
     return out;
   }
+
+  /** Mullions: vertical strokes on the faces at x = c and y = e, every `passo`, between z0 and z1. */
+  function montantes(a, b, c, e, z0, z1, passo = 3.4) {
+    const out = [];
+    const nx = Math.max(1, Math.round((e - b) / passo)), ny = Math.max(1, Math.round((c - a) / passo));
+    for (let k = 1; k < nx; k++) { const y = b + ((e - b) * k) / nx; out.push(linha([[c, y, z0], [c, y, z1]])); }
+    for (let k = 1; k < ny; k++) { const x = a + ((c - a) * k) / ny; out.push(linha([[x, e, z0], [x, e, z1]])); }
+    return out;
+  }
+
+  /** A tree: trunk and a stack of two canopies. */
+  const arvore = (x, y, z = 0, h = 6) => [cil(x, y, 0.5, z, z + h * 0.5, 3), cil(x, y, h * 0.42, z + h * 0.5, z + h * 0.8, 3), cil(x, y, h * 0.26, z + h * 0.8, z + h, 3)];
+
+  /** A tripod: three legs as strokes from the head down to the floor, and a head plate. */
+  const tripe = (x, y, z0, z1, r = 4) => [
+    ...[0, 1, 2].map((k) => { const ang = (k / 3) * Math.PI * 2 + 0.5; return linha([[x, y, z1], [x + Math.cos(ang) * r, y + Math.sin(ang) * r, z0]], 1); }),
+    cil(x, y, 1.1, z1 - 0.6, z1, 1),
+  ];
 
   /** Outer ring and crease ring of a part, at rest. */
   function aneis(p) {
@@ -128,15 +176,30 @@
       const front = facing(C);
 
       const root = mk("g", {}, svg);
-      // guides first: they belong to the ground and every plate covers them
+      // construction lines first, then guides: they belong to the ground and every plate covers them
+      const corpo = parts.filter((p) => p.t === "c" || p.t === "o");
+      const bx = [Math.min(...corpo.map((p) => p.b[0])), Math.min(...corpo.map((p) => p.b[1])), Math.max(...corpo.map((p) => p.b[2])), Math.max(...corpo.map((p) => p.b[3]))];
+      const span = Math.max(bx[2] - bx[0], bx[3] - bx[1]) * 4;
+      const reta = (x0, y0, z0, x1, y1, z1) => HL.open([P(x0, y0, z0), P(x1, y1, z1)]);
+      const cons = mk("g", { class: "cons" }, root);
+      if (def.eixos !== false) {
+        for (const x of [bx[0], bx[2]]) mk("path", { d: reta(x, bx[1] - span, 0, x, bx[3] + span, 0), class: "nf eixo" }, cons);
+        for (const y of [bx[1], bx[3]]) mk("path", { d: reta(bx[0] - span, y, 0, bx[2] + span, y, 0), class: "nf eixo" }, cons);
+      }
+      const ax = def.eixos === false ? null : [mk("path", { class: "nf eixo ac" }, cons), mk("path", { class: "nf eixo ac" }, cons), mk("path", { class: "nf eixo ac nivel" }, cons)];
       parts.filter((p) => p.t === "g").forEach((p) => {
         const ring = rrect(p.b[0], p.b[1], p.b[2], p.b[3], p.r, 14);
         p.el = mk("path", { d: poly(ringAt(P, ring, p.z[0])), class: "nf dash" }, p.g.fixo ? root : root);
       });
       const solids = ordem(parts.filter((p) => p.t !== "g"));
       solids.forEach((p) => {
-        [p.ring, p.inner] = aneis(p);
-        p.el = solid(root);
+        if (p.t === "l") {
+          p.el = mk("path", { class: "nf ln nv" + (p.nv ?? 3) }, root);
+        } else {
+          [p.ring, p.inner] = aneis(p);
+          p.el = solid(root);
+          p.el.g.setAttribute("class", "nv" + (p.nv ?? 2));
+        }
         p.last = null;
       });
 
@@ -144,9 +207,11 @@
       vivos.forEach((_, k) => {
         const g = grupos.find((x) => x.k === k);
         const s = [];
-        g.partes.filter((p) => p.t !== "g").forEach((p) => p.ring.forEach((q) => { s.push(P(q.u, q.v, p.z[0])); s.push(P(q.u, q.v, p.z[1])); }));
+        g.partes.filter((p) => p.t === "c" || p.t === "o").forEach((p) => p.ring.forEach((q) => { s.push(P(q.u, q.v, p.z[0])); s.push(P(q.u, q.v, p.z[1])); }));
         g.hull = hull(s);
-        g.topo = g.partes.filter((p) => p.t !== "g").reduce((m, p) => (!m || p.z[1] > m.z[1] ? p : m), null);
+        const sol = g.partes.filter((p) => p.t === "c" || p.t === "o");
+        g.caixa = [Math.min(...sol.map((p) => p.b[0])), Math.min(...sol.map((p) => p.b[1])), Math.max(...sol.map((p) => p.b[2])), Math.max(...sol.map((p) => p.b[3])), Math.max(...sol.map((p) => p.z[1]))];
+        g.topo = sol.reduce((m, p) => (!m || p.z[1] > m.z[1] ? p : m), null);
       });
 
       let n = clamp(Math.round(value), MIN, G), act = -1;
@@ -166,7 +231,8 @@
         const key = Math.round(dz * 100);
         if (key === p.last) return;
         p.last = key;
-        put(p.el, prism(P, front, p.ring, p.inner, p.z[0] + dz, p.z[1] + dz));
+        if (p.t === "l") p.el.setAttribute("d", HL.open(p.pts.map((q) => P(q[0], q[1], q[2] + dz))));
+        else put(p.el, prism(P, front, p.ring, p.inner, p.z[0] + dz, p.z[1] + dz));
       }
 
       const loop = register(stage, (_dt, now) => {
@@ -186,6 +252,15 @@
       function mark() {
         const m = marcaK();
         grupos.forEach((g) => g.topo && g.topo.el.sil.classList.toggle("hi", g.k === m));
+        // the marked group's axes on the ground, and its level across the frame
+        const g = byK(m);
+        if (ax && g && g.caixa) {
+          const [x0, y0, x1, y1, zt] = g.caixa, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+          ax[0].setAttribute("d", reta(cx, bx[1] - span, 0, cx, bx[3] + span, 0));
+          ax[1].setAttribute("d", reta(bx[0] - span, cy, 0, bx[2] + span, cy, 0));
+          const t = P(x1, y1, zt + (act >= 0 && modo === "um" ? L : 0));
+          ax[2].setAttribute("d", `M-400 ${t[1].toFixed(1)}H800`);
+        }
       }
 
       function hit(p) {
@@ -233,5 +308,5 @@
     };
   }
 
-  window.HLcena = { cena, caixa, cil, guia, torre };
+  window.HLcena = { cena, caixa, cil, guia, torre, linha, nivel, montantes, arvore, tripe };
 })();

@@ -463,19 +463,6 @@ export function resumoTexto(id: PlanoId) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Navegação e créditos                                                */
-/* ------------------------------------------------------------------ */
-
-export const NAV = [
-  { id: "servicos", rotulo: "Serviços" },
-  { id: "atendimento", rotulo: "Atendimento" },
-  { id: "planos", rotulo: "Planos" },
-  { id: "extras", rotulo: "Projetos extras" },
-  { id: "condicoes", rotulo: "Condições" },
-];
-
-
-/* ------------------------------------------------------------------ */
 /* Capítulos da apresentação                                           */
 /* ------------------------------------------------------------------ */
 
