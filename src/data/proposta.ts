@@ -13,12 +13,14 @@ export interface Plano {
   visitasSemana: number;
   artesMes: number;
   videosMes: number;
+  /** Para que momento o plano serve: o argumento de escolha, sem alterar o que ele entrega. */
+  foco: string;
 }
 
 export const PLANOS: Plano[] = [
-  { id: "basico", nome: "Básico", mensalidade: 3200, visitasSemana: 1, artesMes: 4, videosMes: 2 },
-  { id: "profissional", nome: "Profissional", mensalidade: 4100, visitasSemana: 2, artesMes: 6, videosMes: 3 },
-  { id: "estrategico", nome: "Estratégico", mensalidade: 5000, visitasSemana: 3, artesMes: 8, videosMes: 4 },
+  { id: "basico", nome: "Básico", mensalidade: 3200, visitasSemana: 1, artesMes: 4, videosMes: 2, foco: "Para manter os empreendimentos presentes nas redes, com registro constante da obra." },
+  { id: "profissional", nome: "Profissional", mensalidade: 4100, visitasSemana: 2, artesMes: 6, videosMes: 3, foco: "Para quando o time comercial precisa de material novo e apoio nas reuniões todo mês." },
+  { id: "estrategico", nome: "Estratégico", mensalidade: 5000, visitasSemana: 3, artesMes: 8, videosMes: 4, foco: "Para períodos de lançamento, com marketing e vendas planejados juntos." },
 ];
 
 export const PLANO_IDS = PLANOS.map((p) => p.id);
@@ -253,8 +255,8 @@ export const SERVICOS: Servico[] = [
 /* ------------------------------------------------------------------ */
 
 export const ATENDIMENTO = {
-  titulo: "Presencial quando necessário. Remoto quando fizer mais sentido.",
-  texto: "O trabalho combina produção remota e visitas presenciais agendadas conforme as atividades de cada período. Não há dias ou horários fixos.",
+  titulo: "Na obra para captar. À distância para produzir.",
+  texto: "A obra é a principal fonte de conteúdo, e por isso as visitas presenciais fazem parte de todos os planos. Edição, design, planejamento e relatórios acontecem à distância.",
   remoto: {
     titulo: "Remoto",
     texto: "O que não depende de estar no empreendimento é feito à distância.",

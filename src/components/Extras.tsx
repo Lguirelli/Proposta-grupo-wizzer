@@ -10,10 +10,10 @@ export function Extras() {
     <section className="sec extras" id="extras" aria-labelledby="extras-t">
       <div className="wrap extras__topo">
         <h2 id="extras-t" className="h-big" data-reveal>
-          Projetos extras, sob orçamento
+          Quando o empreendimento pede mais
         </h2>
         <p className="lead" data-reveal style={{ ["--i" as string]: 1 }}>
-          Trabalhos fora da mensalidade, contratados à parte quando fizerem sentido.
+          Projetos fora da mensalidade, orçados à parte e contratados só quando fizerem sentido para um empreendimento.
         </p>
       </div>
       <div className="wrap extras__mosaico">

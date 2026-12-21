@@ -53,7 +53,7 @@ export function Hero() {
             Proposta de prestação de serviços para a Wizzer Incorporadora.
           </motion.p>
           <motion.p className="hero__txt" {...ent(0.8)}>
-            Produção de conteúdo, materiais para vendas e apoio às campanhas, com três opções de atendimento.
+            O que é gravado na obra vira conteúdo, o conteúdo vira material de venda e o resultado volta em relatório. Três planos, conforme o momento de cada empreendimento.
           </motion.p>
           </div>
         </div>
@@ -65,12 +65,12 @@ export function Hero() {
           <p className="hero__fato-d">Três planos com visitas, artes e vídeos definidos.</p>
         </li>
         <li>
-          <p className="hero__fato-t">Remoto e presencial</p>
-          <p className="hero__fato-d">Visitas agendadas conforme o trabalho do período.</p>
+          <p className="hero__fato-t">Presença na obra</p>
+          <p className="hero__fato-d">De uma a três visitas por semana, conforme o plano.</p>
         </li>
         <li>
-          <p className="hero__fato-t">Campanhas sob demanda</p>
-          <p className="hero__fato-d">Produção extra com valor combinado antes e aprovação prévia.</p>
+          <p className="hero__fato-t">Revisão em 90 dias</p>
+          <p className="hero__fato-d">Prazo inicial de seis meses, com uma revisão do plano no meio do caminho.</p>
         </li>
       </motion.ul>
     </section>

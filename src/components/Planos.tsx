@@ -42,10 +42,10 @@ export function Planos({ plano }: Props) {
     <section className="sec planos" id="planos" aria-labelledby="planos-t">
       <div className="wrap planos__topo">
         <h2 id="planos-t" className="h-big" data-reveal>
-          Três planos, lado a lado
+          Três planos, do conteúdo às vendas
         </h2>
         <p className="lead planos__lead" data-reveal style={{ ["--i" as string]: 1 }}>
-          O que muda entre eles é a frequência das visitas, o volume de peças e o quanto o trabalho se aproxima das vendas.
+          Os três cobrem o mesmo tipo de trabalho. O que cresce de um para o outro é a presença na obra, o volume de peças e o quanto o marketing trabalha junto do time comercial.
         </p>
       </div>
 

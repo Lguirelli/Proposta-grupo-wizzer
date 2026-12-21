@@ -2569,3 +2569,9 @@ blockquote,
     text-align: left;
   }
 }
+
+.resumo__foco {
+  margin: 6px 0 20px;
+  color: var(--muted);
+  max-width: 46ch;
+}

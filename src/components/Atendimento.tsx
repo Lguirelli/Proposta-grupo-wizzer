@@ -8,7 +8,7 @@ export function Atendimento() {
     <section className="sec atend" id="atendimento" aria-labelledby="atend-t">
       <div className="wrap atend__topo">
         <h2 id="atend-t" className="h-big" data-reveal>
-          <span>Presencial quando necessário.</span> <span>Remoto quando fizer mais sentido.</span>
+          <span>Na obra para captar.</span> <span>À distância para produzir.</span>
         </h2>
         <p className="lead atend__lead" data-reveal style={{ ["--i" as string]: 1 }}>
           {ATENDIMENTO.texto}

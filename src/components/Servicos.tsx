@@ -26,7 +26,7 @@ export function Servicos() {
           Seis frentes de trabalho
         </h2>
         <p className="lead servicos__lead" data-reveal style={{ ["--i" as string]: 1 }}>
-          Da captação na obra ao relatório do mês. A profundidade de cada frente muda conforme o plano.
+          Cada frente alimenta a próxima: a captação gera as peças, as peças abastecem o time comercial e os relatórios mostram o que ajustar no mês seguinte.
         </p>
       </div>
 

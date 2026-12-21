@@ -30,10 +30,10 @@ export function Encerramento({ plano, escolher }: Props) {
         <div className="wrap fim__grid">
           <div className="fim__texto">
             <h2 id="fim-t" className="h-big" data-reveal>
-              Vamos definir o melhor formato para a Wizzer?
+              Qual plano cabe no momento da Wizzer?
             </h2>
             <p className="lead" data-reveal style={{ ["--i" as string]: 1 }}>
-              Os planos podem ser ajustados conforme as prioridades da empresa e o volume de trabalho previsto.
+              Os planos podem ser ajustados às prioridades e ao volume previsto. Como o prazo inicial é de seis meses com revisão em 90 dias, o plano escolhido agora pode ser revisto com o trabalho já em andamento.
             </p>
             <div className="fim__planos" role="radiogroup" aria-label="Plano do resumo" data-reveal style={{ ["--i" as string]: 2 }}>
               {PLANOS.map((pl, i) => (
@@ -78,6 +78,7 @@ export function Encerramento({ plano, escolher }: Props) {
                     <span> por mês</span>
                   </span>
                 </h3>
+                <p className="resumo__foco">{p.foco}</p>
                 <dl className="resumo__nums">
                   <div>
                     <dt>Visitas</dt>
