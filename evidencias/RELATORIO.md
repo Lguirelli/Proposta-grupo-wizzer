@@ -11,7 +11,7 @@ Data: 21/12/2026. Build de produção (`npm run build`) servido por `vite previe
 | Responsividade | Sem rolagem horizontal e sem elementos fora da tela em 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 430×932, 390×844, 360×800 e 320×700, mais 12 larguras intermediárias; título da abertura cabe; nenhum texto abaixo de 13px. |
 | Comparação | Desktop: colunas alinhadas aos cabeçalhos dos planos. Tablet: um bloco contínuo por pacote, categoria escrita uma vez, sem repetir o nome do plano. Celular (430, 390, 360, 320): grupos por categoria com as três células empilhadas. Modos Visão geral (7 itens), Comparação completa (11) e Mostrar diferenças (9), reversíveis e por teclado; Detalhes por linha; limites dos pacotes. |
 | Planos e URL | `?plano=basico\|profissional\|estrategico` atualiza comparação e resumo; carregamento direto; parâmetro inválido limpo sem erro; voltar e avançar do navegador. |
-| Resumo | Copiar resumo com o texto certo e confirmação; mensagem de erro quando o navegador recusa a cópia. |
+| Resumo | Resumo do plano escolhido, sem botão de copiar. |
 | Navegação | Links do menu e botão persistente "Comparar planos"; menu do celular abre, navega e fecha com Escape; todos os links internos têm destino; nenhum `mailto:` ou `tel:`. |
 | Conteúdo interativo | Serviços (abas no desktop, células expansíveis no celular), perguntas frequentes, projetos extras, campanhas (o prédio ganha pavimentos conforme a opção). |
 | Ilustrações | Nenhuma `<img>` na página; todas as figuras Hairline montam, têm descrição acessível e respondem ao ponteiro. |
