@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { isPlanoId, type PlanoId } from "../data/proposta";
 
 const ler = (): PlanoId | null => {
@@ -7,9 +7,8 @@ const ler = (): PlanoId | null => {
 };
 
 /**
- * Plano selecionado, sincronizado com ?plano= na URL.
- * Cada escolha cria uma entrada no histórico, então voltar/avançar percorre as seleções.
- * Um valor inválido na URL é ignorado (nenhum plano selecionado) e removido do endereço.
+ * Plano destacado na comparação, lido de ?plano= na URL (um link pode abrir a
+ * proposta já com um plano marcado). Um valor inválido é ignorado e removido do endereço.
  */
 export function usePlano() {
   const [plano, setPlano] = useState<PlanoId | null>(ler);
@@ -26,13 +25,5 @@ export function usePlano() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const escolher = useCallback((id: PlanoId) => {
-    setPlano(id);
-    if (ler() === id) return;
-    const params = new URLSearchParams(window.location.search);
-    params.set("plano", id);
-    history.pushState({ plano: id }, "", `${location.pathname}?${params.toString()}${location.hash}`);
-  }, []);
-
-  return [plano, escolher] as const;
+  return plano;
 }

@@ -1944,216 +1944,13 @@ button {
   }
 }
 
-.fim__campo {
-  background:var(--surface);
-  padding-block:clamp(56px,7vw,120px);
-}
-
-.fim__grid {
-  display:grid;
-  grid-template-columns:minmax(0,6fr) minmax(0,6fr);
-  gap:clamp(40px,6vw,112px);
-  align-items:start;
-}
-
-.fim__texto .lead {
-  margin-top:24px;
-}
-
-.fim__planos {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:6px;
-  margin-top:40px;
-}
-
-.fim__op {
-  position:relative;
-  display:grid;
-  gap:4px;
-  padding:18px 18px 16px;
-  min-height:44px;
-  background:var(--bg-2);
-  border:0;
-  text-align:left;
-  cursor:pointer;
-  transition:background-color .3s var(--ease),color .3s var(--ease),transform .16s var(--ease);
-}
-
-.fim__op:active {
-  transform:scale(.97);
-}
-
-.fim__op-n {
-  font-size:var(--t-small);
-  font-weight:600;
-}
-
-.fim__op-p {
-  font:600 1.5rem/1.1 var(--display);
-}
-
-.fim__op[aria-checked=true] {
-  background:var(--accent);
-  color:var(--accent-ink);
-}
-
 @media (hover: hover) {
-  .fim__op[aria-checked=false]:hover {
-    background:var(--surface-2);
-  }
-}
-
-.fim__dica {
-  margin-top:14px;
-  color:var(--muted);
-  font-size:.9375rem;
-}
-
-.resumo {
-  background:transparent;
-  padding:clamp(24px,3vw,48px);
-}
-
-.resumo__t {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:8px 24px;
-  font:500 var(--t-num) / 1.1 var(--display);
-}
-
-.resumo__preco {
-  font:600 var(--t-num) / 1.1 var(--display);
-  color:var(--accent-hi);
-}
-
-.resumo__preco span {
-  font:400 var(--t-small) / 1 var(--ui);
-  color:var(--muted);
-}
-
-.resumo__nums {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:6px;
-  margin-top:24px;
-}
-
-.resumo__nums div {
-  padding:14px 14px 12px;
-  background:var(--bg-2);
-}
-
-.resumo__nums dt {
-  color:var(--soft);
-  font-size:var(--t-small);
-}
-
-.resumo__nums dd {
-  font:600 1.75rem/1.1 var(--display);
-}
-
-.resumo__nums dd span {
-  display:block;
-  font:400 var(--t-small) / 1.3 var(--ui);
-  color:var(--muted);
-}
-
-.resumo__sub {
-  margin-top:28px;
-  font-size:var(--t-small);
-  font-weight:600;
-  color:var(--accent-hi);
-}
-
-.resumo__lista li {
-  display:flex;
-  justify-content:space-between;
-  gap:16px;
-  padding:10px 0;
-  border-top:1px solid var(--line);
-}
-
-.resumo__lista li span:first-child {
-  color:var(--muted);
-}
-
-.resumo__lista li span:last-child {
-  text-align:right;
-}
-
-.resumo__cond {
-  margin-top:6px;
-  color:var(--muted);
-  font-size:.9375rem;
-}
-
-.resumo__cond li {
-  padding:5px 0 5px 16px;
-  position:relative;
-}
-
-.resumo__cond li:before {
-  content:"";
-  position:absolute;
-  left:0;
-  top:1em;
-  width:7px;
-  height:1px;
-  background:var(--soft);
-}
-
-.resumo__acoes {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:12px 20px;
-  margin-top:28px;
-}
-
-.resumo__copiar {
-  min-width:15rem;
-}
-
-.resumo__copiar.is-ok {
-  background:var(--ink);
-}
-
-.resumo__copiar.is-erro {
-  background:#9c3b2b;
-}
-
-.resumo__status {
-  font-size:var(--t-small);
-  color:var(--muted);
-  max-width:34ch;
 }
 
 @media (max-width: 899px) {
-  .fim__grid {
-    grid-template-columns:1fr;
-  }
 }
 
 @media (max-width: 559px) {
-  .fim__op {
-    padding:14px 10px 12px;
-  }
-  .fim__op-p {
-    font-size:1.125rem;
-  }
-  .resumo {
-    margin-inline:calc(var(--m) * -1);
-  }
-  .resumo__nums dd {
-    font-size:1.375rem;
-  }
-  .resumo__copiar {
-    width:100%;
-    min-width:0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2226,11 +2023,6 @@ button {
   width: 20px;
   height: 20px;
 }
-.resumo__copiar .ico {
-  width: 20px;
-  height: 20px;
-}
-
 /* ==========================================================================
    Ilustrações Hairline
    O palco tem 400 × 320; dentro de uma moldura de tamanho definido ele cabe
@@ -2394,9 +2186,6 @@ button {
 }
 
 /* Encerramento */
-.fim__tira .hl {
-  --hl-fundo: var(--bg-2);
-}
 .hl--faixa {
   aspect-ratio: 21 / 8;
   max-height: 46svh;
@@ -2570,12 +2359,6 @@ blockquote,
   }
 }
 
-.resumo__foco {
-  margin: 6px 0 20px;
-  color: var(--muted);
-  max-width: 46ch;
-}
-
 /* Quadros dos desenhos: um tom leve sobre a grade, sem somar camadas */
 .hl {
   --hl-fundo: rgba(28, 28, 28, 0.045);
@@ -2595,7 +2378,6 @@ blockquote,
    ========================================================================== */
 .cap__bg,
 .cap--b .cap__bg,
-.fim__campo,
 .servicos__foto,
 .ext__foto,
 .atend__bloco--remoto,
@@ -2609,10 +2391,6 @@ blockquote,
 .limites,
 .atend__bloco--remoto,
 .atend__bloco--presencial,
-.resumo {
-  border: 1px solid var(--line);
-}
-
 /* Campanhas: uma escada de quatro níveis, sem cartões */
 .camp__escada {
   margin-top: clamp(32px, 4vw, 48px);

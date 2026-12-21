@@ -1,6 +1,6 @@
 # Proposta de marketing · Wizzer Incorporadora
 
-Página interativa, em formato de apresentação, com a proposta de prestação de serviços de marketing para a Wizzer Incorporadora: serviços, atendimento, comparação dos três planos, campanhas sob demanda, projetos extras, condições e um resumo do plano escolhido.
+Página interativa, em formato de apresentação, com a proposta de prestação de serviços de marketing para a Wizzer Incorporadora: serviços, atendimento, comparação dos três planos, campanhas sob demanda, projetos extras e condições.
 
 ## Publicar na Vercel
 
@@ -52,7 +52,7 @@ Vite 5, React 18, TypeScript, Motion (`motion/react`) para transições, CSS com
 
 ## Apresentação
 
-A página funciona como uma apresentação: não tem cabeçalho, rodapé nem botões que saltam para seções. Avance rolando ou com → / Page Down, volte com ← / Page Up. O índice 01–08 à direita mostra o capítulo atual.
+A página funciona como uma apresentação: não tem cabeçalho, rodapé nem botões que saltam para seções. Avance rolando ou com → / Page Down, volte com ← / Page Up. O índice 01–07 à direita mostra o capítulo atual.
 
 ## Tipografia
 

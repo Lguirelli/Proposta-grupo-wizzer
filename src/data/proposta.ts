@@ -1,6 +1,6 @@
 /**
  * Fonte única de todo o conteúdo comercial da proposta.
- * Comparação (desktop, tablet e mobile), resumo do plano, simulador e FAQ
+ * Comparação (desktop, tablet e mobile), campanhas, extras e FAQ
  * leem daqui. Para mudar um preço ou uma entrega, mude só este arquivo.
  */
 
@@ -13,14 +13,12 @@ export interface Plano {
   visitasSemana: number;
   artesSemana: number;
   videosMes: number;
-  /** Para que momento o plano serve: o argumento de escolha, sem alterar o que ele entrega. */
-  foco: string;
 }
 
 export const PLANOS: Plano[] = [
-  { id: "basico", nome: "Básico", mensalidade: 3200, visitasSemana: 1, artesSemana: 4, videosMes: 2, foco: "Para manter os empreendimentos presentes nas redes, com registro constante da obra." },
-  { id: "profissional", nome: "Profissional", mensalidade: 4100, visitasSemana: 2, artesSemana: 6, videosMes: 3, foco: "Para quando o time comercial precisa de material novo e apoio nas reuniões todo mês." },
-  { id: "estrategico", nome: "Estratégico", mensalidade: 5000, visitasSemana: 3, artesSemana: 8, videosMes: 4, foco: "Para períodos de lançamento, com marketing e vendas planejados juntos." },
+  { id: "basico", nome: "Básico", mensalidade: 3200, visitasSemana: 1, artesSemana: 4, videosMes: 2 },
+  { id: "profissional", nome: "Profissional", mensalidade: 4100, visitasSemana: 2, artesSemana: 6, videosMes: 3 },
+  { id: "estrategico", nome: "Estratégico", mensalidade: 5000, visitasSemana: 3, artesSemana: 8, videosMes: 4 },
 ];
 
 export const PLANO_IDS = PLANOS.map((p) => p.id);
@@ -430,26 +428,6 @@ export const PERGUNTAS: Pergunta[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Resumo do plano (encerramento)                                      */
-/* ------------------------------------------------------------------ */
-
-const PRINCIPAIS = ["planejamento", "comercial", "relatorios", "reunioes"] as const;
-
-export function resumoPlano(id: PlanoId) {
-  const p = planoPorId(id);
-  const linha = (lid: string) => COMPARACAO.find((l) => l.id === lid)!;
-  const servicos = PRINCIPAIS.map((lid) => ({ servico: linha(lid).servico, valor: valorTexto(linha(lid).valores[id]) }));
-  const condicoes = [
-    "Visitas agendadas, sem horários fixos e não acumulativas.",
-    "Entregas mensais não acumulativas; vídeos de até 90 segundos.",
-    "Até duas rodadas de ajustes por material.",
-    "Serviços adicionais e despesas externas orçados à parte.",
-    "Prazo inicial sugerido de seis meses, com revisão após 90 dias.",
-  ];
-  return { plano: p, servicos, condicoes };
-}
-
-/* ------------------------------------------------------------------ */
 /* Capítulos da apresentação                                           */
 /* ------------------------------------------------------------------ */
 
@@ -461,5 +439,4 @@ export const CAPITULOS = [
   { id: "campanhas", nome: "Campanhas" },
   { id: "extras", nome: "Projetos extras" },
   { id: "condicoes", nome: "Condições" },
-  { id: "encerramento", nome: "Próximo passo" },
 ];

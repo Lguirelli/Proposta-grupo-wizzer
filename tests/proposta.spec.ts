@@ -36,7 +36,7 @@ async function semOverflow(page: Page) {
     document.querySelectorAll<HTMLElement>("main *, header *, footer *").forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return;
-      if (el.closest(".hl, .hero__media, .servicos__foto, .camp__faixa, .ext__foto, .atend__bloco--presencial, .fim__tira")) return;
+      if (el.closest(".hl, .hero__media, .servicos__foto, .camp__faixa, .ext__foto, .atend__bloco--presencial")) return;
       if (r.right > vw + 1 || r.left < -1) fora.push(`${el.tagName.toLowerCase()}.${el.className}`.slice(0, 80));
     });
     return { vw, sw, fora: fora.slice(0, 8) };
@@ -225,27 +225,12 @@ test("limites de produção num painel expansível", async ({ page }) => {
 /* planos e URL                                                        */
 /* ------------------------------------------------------------------ */
 
-for (const [id, nome, preco] of [
-  ["basico", "Básico", "R$ 3.200"],
-  ["profissional", "Profissional", "R$ 4.100"],
-  ["estrategico", "Estratégico", "R$ 5.000"],
-] as const) {
-  test(`seleção do plano ${nome} atualiza URL, comparação e resumo`, async ({ page }) => {
-    await page.goto("/");
-    await page.locator('.fim__op', { hasText: nome }).click();
-    await expect(page).toHaveURL(new RegExp(`\\?plano=${id}`));
-    await expect(page.locator(`.cmp__plano[data-plano='${id}']`)).toHaveClass(/is-sel/);
-    await expect(page.locator(".cmp__plano.is-sel")).toHaveCount(1);
-    // os outros planos continuam visíveis
-    await expect(page.locator(".cmp__plano")).toHaveCount(3);
-    await expect(page.getByTestId("resumo")).toContainText(`Plano ${nome}`);
-    await expect(page.getByTestId("resumo")).toContainText(preco);
-  });
-
-  test(`carregamento direto com ?plano=${id}`, async ({ page }) => {
+for (const id of ["basico", "profissional", "estrategico"] as const) {
+  test(`carregamento direto com ?plano=${id} destaca o plano na comparação`, async ({ page }) => {
     await page.goto(`/?plano=${id}`);
     await expect(page.locator(`.cmp__plano[data-plano='${id}']`)).toHaveClass(/is-sel/);
-    await expect(page.getByTestId("resumo")).toContainText(`Plano ${nome}`);
+    await expect(page.locator(".cmp__plano.is-sel")).toHaveCount(1);
+    await expect(page.locator(".cmp__plano")).toHaveCount(3);
   });
 }
 
@@ -255,36 +240,13 @@ test("parâmetro inválido não quebra a página e é limpo da URL", async ({ pa
   await page.goto("/?plano=premium");
   await expect(page.locator(".cmp__plano.is-sel")).toHaveCount(0);
   await expect(page).not.toHaveURL(/plano=/);
-  await expect(page.locator(".fim__dica")).toBeVisible();
-  await expect(page.getByTestId("resumo")).toContainText("Plano Profissional");
   expect(erros).toEqual([]);
 });
 
-test("voltar e avançar do navegador percorrem as seleções", async ({ page }) => {
+test("a apresentação termina em Condições, sem capítulo de encerramento", async ({ page }) => {
   await page.goto("/");
-  await page.locator(".fim__op", { hasText: "Básico" }).click();
-  await page.locator(".fim__op", { hasText: "Estratégico" }).click();
-  await expect(page).toHaveURL(/plano=estrategico/);
-  await page.goBack();
-  await expect(page).toHaveURL(/plano=basico/);
-  await expect(page.locator(".cmp__plano[data-plano='basico']")).toHaveClass(/is-sel/);
-  await page.goBack();
-  await expect(page.locator(".cmp__plano.is-sel")).toHaveCount(0);
-  await page.goForward();
-  await page.goForward();
-  await expect(page.locator(".cmp__plano[data-plano='estrategico']")).toHaveClass(/is-sel/);
-  await expect(page.getByTestId("resumo")).toContainText("Plano Estratégico");
-});
-
-/* ------------------------------------------------------------------ */
-/* resumo e cópia                                                      */
-/* ------------------------------------------------------------------ */
-
-test("resumo do plano sem botão de copiar", async ({ page }) => {
-  await page.goto("/?plano=basico");
-  await expect(page.getByTestId("resumo")).toContainText("Plano Básico");
-  await expect(page.locator(".resumo__copiar")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /Copiar/ })).toHaveCount(0);
+  await expect(page.locator("#encerramento")).toHaveCount(0);
+  await expect(page.locator("[data-capitulo]").last()).toHaveAttribute("data-capitulo", "condicoes");
 });
 
 test("apresentação: sem cabeçalho, rodapé ou links de salto; teclado avança e volta capítulos", async ({ page }) => {
