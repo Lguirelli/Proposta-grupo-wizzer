@@ -145,15 +145,15 @@ export const COMPARACAO: LinhaComparacao[] = [
     detalhe: "Uso de inteligência artificial como apoio na produção de conteúdo, em todos os planos.",
   },
   {
-    id: "processos",
-    servico: "Melhorias de processos",
+    id: "trafego",
+    servico: "Tráfego pago",
     geral: false,
     valores: {
       basico: { destaque: "Sob orçamento" },
-      profissional: { destaque: "Sugestões" },
-      estrategico: { destaque: "Análise e propostas" },
+      profissional: { destaque: "Sob orçamento" },
+      estrategico: { destaque: "Sob orçamento" },
     },
-    detalhe: "Identificação de pontos do trabalho de marketing e vendas que podem ficar mais simples. No Básico, esse serviço é orçado à parte.",
+    detalhe: "Gestão de anúncios pagos, orçada à parte conforme a campanha. A verba dos anúncios não está incluída na mensalidade.",
   },
 ];
 
