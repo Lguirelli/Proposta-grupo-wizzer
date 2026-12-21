@@ -1,0 +1,11 @@
+node_modules
+dist
+*.tsbuildinfo
+test-results
+playwright-report
+.taste-skill
+.vercel
+evidencias/screenshots
+evidencias/playwright-report
+evidencias/resultados.json
+evidencias/hairline
