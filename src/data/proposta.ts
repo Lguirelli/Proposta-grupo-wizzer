@@ -275,25 +275,26 @@ export const ATENDIMENTO = {
 export interface Campanha {
   id: string;
   nome: string;
-  preco: string;
-  precoPrefixo?: string;
+  /** Como o volume é cobrado: dentro do plano ou combinado à parte. */
+  condicao: string;
   descricao: string;
   /** Pavimentos da figura (volume de produção ilustrativo). */
   volume: number;
 }
 
 export const CAMPANHAS = {
-  titulo: "Quando a demanda aumenta, a produção pode acompanhar.",
+  titulo: "Quando a demanda cresce, a produção acompanha.",
   texto:
-    "Lançamentos e campanhas costumam pedir mais materiais. Quando a demanda passar do escopo mensal, dá para contratar serviços adicionais mediante orçamento.",
-  escopo: { id: "escopo", nome: "Escopo mensal", preco: "No plano", descricao: "O volume previsto em cada plano.", volume: 4 } as Campanha,
+    "Lançamentos e campanhas costumam pedir mais peças do que o mês prevê. Nesses períodos, a produção extra é combinada à parte, com escopo e valor definidos antes de começar.",
+  escopo: { id: "escopo", nome: "Mês regular", condicao: "Incluído no plano", descricao: "Visitas, artes e vídeos previstos no plano contratado.", volume: 4 } as Campanha,
   itens: [
-    { id: "adicional", nome: "Campanha adicional", preco: "A negociar", descricao: "Para aumentos moderados de produção.", volume: 6 },
-    { id: "ampliada", nome: "Campanha ampliada", preco: "A negociar", descricao: "Para demandas maiores de produção.", volume: 8 },
-    { id: "especiais", nome: "Projetos especiais", preco: "Sob orçamento", descricao: "Valor conforme a complexidade.", volume: 10 },
+    { id: "adicional", nome: "Campanha adicional", condicao: "Valor a combinar", descricao: "Um reforço pontual de peças e captações para uma ação.", volume: 6 },
+    { id: "ampliada", nome: "Campanha ampliada", condicao: "Valor a combinar", descricao: "Volume maior, para lançamentos e períodos de vendas intensas.", volume: 8 },
+    { id: "especiais", nome: "Projeto especial", condicao: "Valor a combinar", descricao: "Formatos fora da rotina, orçados de acordo com o escopo.", volume: 10 },
   ] as Campanha[],
   exemplos: ["Vídeos especiais", "Animações e renders 3D", "Apresentações interativas", "Materiais de lançamento", "Captações adicionais", "Eventos"],
-  aprovacao: "Nenhum custo adicional é cobrado sem aprovação prévia da Wizzer.",
+  exemplosTitulo: "Exemplos de produção extra",
+  aprovacao: "Nada fora do plano é produzido ou cobrado sem aprovação prévia da Wizzer.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -387,7 +388,7 @@ export const PERGUNTAS: Pergunta[] = [
     id: "lancamentos",
     pergunta: "Os planos incluem lançamentos?",
     resposta: [
-      "Os planos cobrem a produção mensal descrita na comparação. Se um lançamento pedir mais do que isso, é possível contratar uma campanha adicional, uma campanha ampliada ou um projeto especial. O valor de cada uma é negociado antes, e nada é cobrado sem aprovação prévia.",
+      "Os planos cobrem a produção mensal descrita na comparação. Se um lançamento pedir mais do que isso, é possível contratar uma campanha adicional, uma campanha ampliada ou um projeto especial. O valor de cada uma é combinado antes, e nada é cobrado sem aprovação prévia.",
     ],
   },
   {

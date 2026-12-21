@@ -10,7 +10,6 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduzir = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduzir ? "0%" : "-12%"]);
   const yTxt = useTransform(scrollYProgress, [0, 1], ["0px", reduzir ? "0px" : "-60px"]);
 
   const linhas = ["Marketing para", "cada fase do", "empreendimento."];
@@ -21,7 +20,6 @@ export function Hero() {
     <section className="hero" id="topo" ref={ref} aria-labelledby="hero-titulo">
       <motion.div
         className="hero__fig"
-        style={{ y }}
         initial={reduzir ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: EASE }}
@@ -72,7 +70,7 @@ export function Hero() {
         </li>
         <li>
           <p className="hero__fato-t">Campanhas sob demanda</p>
-          <p className="hero__fato-d">Produção adicional com valor negociado e aprovação prévia.</p>
+          <p className="hero__fato-d">Produção extra com valor combinado antes e aprovação prévia.</p>
         </li>
       </motion.ul>
     </section>

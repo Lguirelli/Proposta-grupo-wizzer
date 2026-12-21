@@ -365,7 +365,7 @@ test("campanhas: opções mudam o desenho de pavimentos", async ({ page }) => {
   await expect(cap).toHaveText("4 pavimentos");
   await page.getByRole("radio", { name: /Campanha ampliada/ }).click();
   await expect(cap).toHaveText("8 pavimentos");
-  await expect(page.locator("#campanhas")).toContainText("A negociar");
+  await expect(page.locator("#campanhas")).toContainText("Valor a combinar");
   await expect(page.locator("body")).not.toContainText(/R\$\s?[12]\.500/);
   await expect(page.locator("#campanhas")).toContainText("aprovação prévia");
 });

@@ -3,7 +3,7 @@ import { CAMPANHAS, type Campanha } from "../data/proposta";
 import { HairlineFigure } from "./HairlineFigure";
 
 /**
- * Foto larga, depois três opções com preço de referência. Escolher uma opção
+ * Quatro níveis de volume: o mês regular e três formatos combinados à parte. Escolher uma opção
  * acrescenta pavimentos ao prédio desenhado: o volume de produção cresce com a demanda.
  */
 export function Campanhas() {
@@ -42,11 +42,8 @@ export function Campanhas() {
                 data-reveal
                 style={{ ["--i" as string]: i + 2 }}
               >
-                <span className="camp__op-nome">{c.nome}</span>
-                <span className="camp__op-preco">
-                  {c.precoPrefixo && <span className="camp__op-pre">{c.precoPrefixo} </span>}
-                  {c.preco}
-                </span>
+                <span className="camp__op-nome">{c.condicao}</span>
+                <span className="camp__op-preco">{c.nome}</span>
                 <span className="camp__op-desc">{c.descricao}</span>
               </button>
             ))}
@@ -64,7 +61,7 @@ export function Campanhas() {
             rotulo={`Desenho de um prédio com ${atual.volume} pavimentos: quanto maior a demanda escolhida, mais pavimentos.`}
           />
           <div className="camp__ex">
-            <h3 className="camp__ex-t">O que costuma entrar</h3>
+            <h3 className="camp__ex-t">{CAMPANHAS.exemplosTitulo}</h3>
             <ul>
               {CAMPANHAS.exemplos.map((e) => (
                 <li key={e}>{e}</li>

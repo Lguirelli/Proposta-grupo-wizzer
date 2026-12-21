@@ -190,40 +190,48 @@
       const corpo = parts.filter((p) => p.t === "c" || p.t === "o");
       const bx = [Math.min(...corpo.map((p) => p.b[0])), Math.min(...corpo.map((p) => p.b[1])), Math.max(...corpo.map((p) => p.b[2])), Math.max(...corpo.map((p) => p.b[3]))];
 
-      // The shared ground grid. Every figure draws the same lattice in its
-      // 400 x 320 frame: one cell is GRADE viewBox units along each world axis,
-      // anchored at the frame centre. The drawing is scaled down a hair so its
-      // footprint spans a whole number of cells, then shifted so the corner of
-      // that footprint sits on a node: every figure rests on the same grid.
-      const GRADE = 16;
+      // The page's grid. One isometric lattice runs under the whole page (a CSS
+      // background drawn from the document's top-left corner: nodes every 12 px
+      // across and 6 px down, lines at the drawings' own angle). Each figure is
+      // scaled so its footprint spans a whole number of the page's cells, and
+      // shifted so the corner of that footprint lands on one of the page's nodes:
+      // every drawing rests on the same grid.
+      const CEL = 12; // px along x between neighbouring nodes on one line
+      const cz = Math.cos(C.az), sz = Math.sin(C.az);
+      const r = Math.max(0.1, (stage.offsetWidth || 400) / 400); // px per viewBox unit
+      const GRADE = CEL / (cz * r);
       const W = bx[2] - bx[0];
       const nC = Math.max(1, Math.floor((W * C.S) / GRADE));
       C.S = (GRADE * nC) / W;
       fit(C, pts, 200, 160);
-      const cz = Math.cos(C.az), sz = Math.sin(C.az);
-      const ex = [GRADE * cz, GRADE * sz * C.k], ey = [-GRADE * sz, GRADE * cz * C.k];
-      {
-        P = proj(C);
-        const q = P(bx[0], bx[1], 0), dx = q[0] - 200, dy = q[1] - 160;
-        const det = ex[0] * ey[1] - ex[1] * ey[0];
-        const i = Math.round((dx * ey[1] - dy * ey[0]) / det), j = Math.round((ex[0] * dy - ex[1] * dx) / det);
-        C.ox += 200 + i * ex[0] + j * ey[0] - q[0];
-        C.oy += 160 + i * ex[1] + j * ey[1] - q[1];
-      }
       P = proj(C);
+      const ex = [GRADE * cz, GRADE * sz * C.k], ey = [-GRADE * sz, GRADE * cz * C.k];
+      const canto = P(bx[0], bx[1], 0);
+      const desloc = [0, 0];
       const front = facing(C);
 
       const root = mk("g", {}, svg);
-      const grade = mk("g", { class: "grade" }, root);
-      {
-        const N = 48, ln = (a, b) => `M${(a[0]).toFixed(2)} ${(a[1]).toFixed(2)}L${(b[0]).toFixed(2)} ${(b[1]).toFixed(2)}`;
-        let d = "";
-        for (let t = -N; t <= N; t++) {
-          d += ln([200 + t * ey[0] - N * ex[0], 160 + t * ey[1] - N * ex[1]], [200 + t * ey[0] + N * ex[0], 160 + t * ey[1] + N * ex[1]]);
-          d += ln([200 + t * ex[0] - N * ey[0], 160 + t * ex[1] - N * ey[1]], [200 + t * ex[0] + N * ey[0], 160 + t * ex[1] + N * ey[1]]);
-        }
-        mk("path", { d, class: "nf grade__l" }, grade);
+      /** Page position of the stage, from layout alone (transforms ignored). */
+      const pagina = () => {
+        let x = 0, y = 0;
+        for (let el = stage; el; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+        return [x, y];
+      };
+      function alinha() {
+        const [px, py] = pagina();
+        // the page origin in viewBox units, then the nearest node to the corner
+        const ax0 = -px / r, ay0 = -py / r, dx = canto[0] - ax0, dy = canto[1] - ay0;
+        const det = ex[0] * ey[1] - ex[1] * ey[0];
+        const i = Math.round((dx * ey[1] - dy * ey[0]) / det), j = Math.round((ex[0] * dy - ex[1] * dx) / det);
+        desloc[0] = ax0 + i * ex[0] + j * ey[0] - canto[0];
+        desloc[1] = ay0 + i * ex[1] + j * ey[1] - canto[1];
+        root.setAttribute("transform", `translate(${desloc[0].toFixed(3)} ${desloc[1].toFixed(3)})`);
       }
+      alinha();
+      const ro = "ResizeObserver" in window ? new ResizeObserver(() => alinha()) : null;
+      ro?.observe(document.body);
+      document.fonts?.ready.then(alinha);
+      bag.add(() => ro?.disconnect());
       // construction lines first, then guides: they belong to the ground and every plate covers them
       const span = Math.max(bx[2] - bx[0], bx[3] - bx[1]) * 4;
       const reta = (x0, y0, z0, x1, y1, z1) => HL.open([P(x0, y0, z0), P(x1, y1, z1)]);
@@ -348,7 +356,7 @@
 
       mark();
       solids.forEach((p) => draw(p, performance.now()));
-      bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+      bag.add(pointer(stage, { move: (p) => setActive(hit([p[0] - desloc[0], p[1] - desloc[1]])), leave: () => setActive(-1) }));
       bag.add(() => svg.replaceChildren());
       return { set: setCount, destroy: bag.dispose };
     };

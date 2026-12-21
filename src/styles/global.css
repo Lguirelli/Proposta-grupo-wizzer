@@ -26,9 +26,9 @@
 /* Proposta Wizzer · estilos (grafite, preto suavizado, cinza neutro, branco aquecido; destaque bronze) */
 :root {
   --bg: #e9e7e2;
-  --bg-2: #e2dfd9;
-  --surface: #dad7d0;
-  --surface-2: #cfcbc3;
+  --bg-2: rgba(28,28,28,.034);
+  --surface: rgba(28,28,28,.073);
+  --surface-2: rgba(28,28,28,.127);
   --line: rgba(28, 28, 28, .16);
   --line-2: rgba(28, 28, 28, .42);
   --ink: #1c1c1c;
@@ -39,7 +39,7 @@
   --accent-ink: #f5f2ec;
   --display: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Display", "NHaasGroteskDSPro", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --ui: "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk Text", "NHaasGroteskTXPro", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --ground: #d4d0c8;
+  --ground: rgba(28,28,28,.1);
   --text: "Reckless", "Reckless Neue", "Newsreader", Georgia, "Times New Roman", serif;
   --t-small: .875rem;
   --t-body: clamp(1rem, .96rem + .2vw, 1.125rem);
@@ -63,12 +63,14 @@ html {
   -webkit-text-size-adjust:100%;
   scroll-behavior:smooth;
   scroll-padding-top:0;
-  background:var(--ground);
+  background:var(--bg);
 }
 
 body {
   margin:0;
-  background:var(--ground);
+  /* a grade isométrica da página: uma malha só, do canto do documento até o fim.
+     Nós a cada 12 px na horizontal e 6 px na vertical, no ângulo dos desenhos. */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 0L24 12M0 12L24 0' stroke='%231c1c1c' stroke-opacity='.075' stroke-width='.6' fill='none'/%3E%3C/svg%3E") 0 0 / 24px 12px repeat var(--bg);
   color:var(--ink);
   font:400 var(--t-body) / 1.55 var(--ui);
   -webkit-font-smoothing:antialiased;
@@ -296,7 +298,7 @@ button {
   bottom:0;
   left:0;
   z-index:-1;
-  background:var(--bg);
+  background:transparent;
 }
 
 .cap--b .cap__bg {
@@ -304,9 +306,9 @@ button {
 }
 
 .cap--b {
-  --bg-2: #dfdcd5;
-  --surface: #d6d3cb;
-  --surface-2: #cbc7be;
+  --bg-2: rgba(28,28,28,.049);
+  --surface: rgba(28,28,28,.093);
+  --surface-2: rgba(28,28,28,.146);
 }
 
 .cap .sec {
@@ -1073,7 +1075,7 @@ button {
   position:sticky;
   top:var(--hdr-vis, 0px);
   z-index:5;
-  background:var(--bg);
+  background:transparent;
   transition:top .45s var(--ease);
 }
 
@@ -1239,12 +1241,12 @@ button {
   align-items:center;
   padding:14px 22px;
   border-left:1px solid var(--bg);
-  background:#e2dfd98c;
+  background:rgba(28,28,28,.02);
   transition:background-color .4s var(--ease);
 }
 
 .cmp__cell[data-plano=estrategico] {
-  background:#dad7d0bf;
+  background:rgba(28,28,28,.055);
 }
 
 .cmp__cell.is-sel {
@@ -1400,7 +1402,7 @@ button {
     font-size:1.1875rem;
   }
   .cmp__det {
-    background:var(--bg);
+    background:transparent;
     padding-inline:16px;
   }
   .cmp__det p {
@@ -1430,7 +1432,7 @@ button {
     color:var(--ink);
   }
   .cmp__cell,.cmp__cell[data-plano=estrategico] {
-    background:#e2dfd98c;
+    background:rgba(28,28,28,.02);
   }
   .cmp__cell.is-sel {
     background:var(--surface-2);
@@ -1592,7 +1594,7 @@ button {
 }
 
 .camp__texto {
-  background:var(--bg);
+  background:transparent;
   padding:clamp(24px,3vw,56px) clamp(24px,3vw,56px) 0 0;
 }
 
@@ -2009,7 +2011,7 @@ button {
 }
 
 .resumo {
-  background:var(--bg);
+  background:transparent;
   padding:clamp(24px,3vw,48px);
 }
 
@@ -2282,7 +2284,7 @@ button {
 
 /* Abertura: o conjunto de torres ocupa o alto da tela, o título fica embaixo */
 .hero {
-  background: var(--bg);
+  background: transparent;
   grid-template-rows: minmax(0, 1fr) auto auto;
   padding-top: calc(var(--hdr-h) + 8px);
 }
@@ -2550,18 +2552,20 @@ blockquote,
 [data-hairline] svg .eixo.ac { stroke: var(--accent); stroke-width: 0.7; stroke-dasharray: 3 3; opacity: 0.75; }
 [data-hairline] svg .sil.hi { stroke: var(--hl-hi); stroke-width: 1.4; }
 
-/* Grade isométrica de fundo: a mesma malha em todos os desenhos, no ângulo deles */
-[data-hairline] svg .grade__l {
-  stroke: var(--hl-ink, #1c1c1c);
-  stroke-opacity: 0.09;
-  stroke-width: 0.6;
-  vector-effect: non-scaling-stroke;
+/* Campanhas: o nome é o título do cartão e quebra linha quando precisa */
+.camp__op-preco {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 2.2vw, var(--t-num));
 }
-[data-hairline] svg {
-  overflow: hidden;
-}
-/* na abertura o desenho não tem moldura: a malha se dissolve nas bordas */
-.hero__fig .hl__stage {
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
-  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+@media (max-width: 699px) {
+  .camp__op {
+    grid-template-columns: 1fr;
+  }
+  .camp__op-preco {
+    grid-row: auto;
+    grid-column: auto;
+    font-size: 1.375rem;
+    text-align: left;
+  }
 }
