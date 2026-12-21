@@ -39,6 +39,22 @@
     const x0 = Math.min(...xs), y0 = Math.min(...ys);
     return { t: "l", pts, b: [x0, y0, Math.max(...xs, x0 + 0.04), Math.max(...ys, y0 + 0.04)], z: [Math.min(...zs), Math.max(...zs)], nv };
   };
+  /**
+   * A stroke on a moving part becomes relief: a thin solid along the same
+   * segment, set just proud of the face it sits on (toward +x or +y, the faces
+   * the camera sees) or on top of the surface. Detail stays, loose lines go.
+   * Diagonals and polylines have no clean relief and are dropped.
+   */
+  function relevo(p) {
+    if (p.pts.length !== 2) return null;
+    const [[x0, y0, z0], [x1, y1, z1]] = p.pts, w = 0.22, h = 0.18;
+    const dx = Math.abs(x1 - x0) > E, dy = Math.abs(y1 - y0) > E, dz = Math.abs(z1 - z0) > E;
+    if (dx + dy + dz !== 1) return null;
+    const ax = Math.min(x0, x1), bx = Math.max(x0, x1), ay = Math.min(y0, y1), by = Math.max(y0, y1), az = Math.min(z0, z1), bz = Math.max(z0, z1);
+    if (dz) return caixa(ax, ay, ax + w, ay + w, az, bz, 0.08, 3);
+    if (dx) return caixa(ax, ay, bx, ay + w, az, az + h, 0.08, 3);
+    return caixa(ax, ay, ax + w, by, az, az + h, 0.08, 3);
+  }
   /** Re-level pieces: nivel(2, caixa(...), ...) */
   const nivel = (nv, ...ps) => ps.map((p) => ({ ...p, nv }));
   const guia = (x0, y0, x1, y1, z = 0, r = 4) => ({ t: "g", b: [x0, y0, x1, y1], z: [z, z], r });
@@ -171,7 +187,7 @@
       // Strokes stay only where nothing moves: a group that lifts carries solids alone,
       // so the only lines left are the fixed ground's reference lines and the grid.
       grupos.forEach((g) => g.pecas.forEach((p) => {
-        if (p.t === "l" && !g.fixo) return;
+        if (p.t === "l" && !g.fixo) { p = relevo(p); if (!p) return; }
         const q = { ...p, g }; g.partes.push(q); parts.push(q);
       }));
 

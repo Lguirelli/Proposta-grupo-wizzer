@@ -2575,3 +2575,16 @@ blockquote,
   color: var(--muted);
   max-width: 46ch;
 }
+
+/* Quadros dos desenhos: um tom leve sobre a grade, sem somar camadas */
+.hl {
+  --hl-fundo: rgba(28, 28, 28, 0.045);
+}
+.ext__foto .hl,
+.servicos__foto .hl,
+.atend__foto .hl {
+  --hl-fundo: transparent;
+}
+.ext__foto {
+  background: rgba(28, 28, 28, 0.045);
+}
