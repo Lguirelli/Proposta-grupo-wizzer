@@ -181,14 +181,44 @@
       pts.forEach((q) => { const s = P(q[0], q[1], q[2]); a = Math.min(a, s[0]); b = Math.max(b, s[0]); c = Math.min(c, s[1]); d = Math.max(d, s[1]); });
       const [cw, ch] = def.caber ?? [364, 288];
       C.S = Math.min(cw / (b - a), ch / (d - c));
+      const corpo = parts.filter((p) => p.t === "c" || p.t === "o");
+      const bx = [Math.min(...corpo.map((p) => p.b[0])), Math.min(...corpo.map((p) => p.b[1])), Math.max(...corpo.map((p) => p.b[2])), Math.max(...corpo.map((p) => p.b[3]))];
+
+      // The shared ground grid. Every figure draws the same lattice in its
+      // 400 x 320 frame: one cell is GRADE viewBox units along each world axis,
+      // anchored at the frame centre. The drawing is scaled down a hair so its
+      // footprint spans a whole number of cells, then shifted so the corner of
+      // that footprint sits on a node: every figure rests on the same grid.
+      const GRADE = 16;
+      const W = bx[2] - bx[0];
+      const nC = Math.max(1, Math.floor((W * C.S) / GRADE));
+      C.S = (GRADE * nC) / W;
       fit(C, pts, 200, 160);
+      const cz = Math.cos(C.az), sz = Math.sin(C.az);
+      const ex = [GRADE * cz, GRADE * sz * C.k], ey = [-GRADE * sz, GRADE * cz * C.k];
+      {
+        P = proj(C);
+        const q = P(bx[0], bx[1], 0), dx = q[0] - 200, dy = q[1] - 160;
+        const det = ex[0] * ey[1] - ex[1] * ey[0];
+        const i = Math.round((dx * ey[1] - dy * ey[0]) / det), j = Math.round((ex[0] * dy - ex[1] * dx) / det);
+        C.ox += 200 + i * ex[0] + j * ey[0] - q[0];
+        C.oy += 160 + i * ex[1] + j * ey[1] - q[1];
+      }
       P = proj(C);
       const front = facing(C);
 
       const root = mk("g", {}, svg);
+      const grade = mk("g", { class: "grade" }, root);
+      {
+        const N = 48, ln = (a, b) => `M${(a[0]).toFixed(2)} ${(a[1]).toFixed(2)}L${(b[0]).toFixed(2)} ${(b[1]).toFixed(2)}`;
+        let d = "";
+        for (let t = -N; t <= N; t++) {
+          d += ln([200 + t * ey[0] - N * ex[0], 160 + t * ey[1] - N * ex[1]], [200 + t * ey[0] + N * ex[0], 160 + t * ey[1] + N * ex[1]]);
+          d += ln([200 + t * ex[0] - N * ey[0], 160 + t * ex[1] - N * ey[1]], [200 + t * ex[0] + N * ey[0], 160 + t * ex[1] + N * ey[1]]);
+        }
+        mk("path", { d, class: "nf grade__l" }, grade);
+      }
       // construction lines first, then guides: they belong to the ground and every plate covers them
-      const corpo = parts.filter((p) => p.t === "c" || p.t === "o");
-      const bx = [Math.min(...corpo.map((p) => p.b[0])), Math.min(...corpo.map((p) => p.b[1])), Math.max(...corpo.map((p) => p.b[2])), Math.max(...corpo.map((p) => p.b[3]))];
       const span = Math.max(bx[2] - bx[0], bx[3] - bx[1]) * 4;
       const reta = (x0, y0, z0, x1, y1, z1) => HL.open([P(x0, y0, z0), P(x1, y1, z1)]);
       const cons = mk("g", { class: "cons" }, root);

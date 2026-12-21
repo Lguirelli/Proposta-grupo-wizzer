@@ -280,37 +280,12 @@ test("voltar e avançar do navegador percorrem as seleções", async ({ page }) 
 /* resumo e cópia                                                      */
 /* ------------------------------------------------------------------ */
 
-test("copiar resumo do plano: texto correto e confirmação", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/?plano=estrategico");
-  await page.getByRole("button", { name: "Copiar resumo do plano" }).click();
-  await expect(page.locator(".resumo__copiar")).toHaveText("Resumo copiado");
-  await expect(page.locator(".resumo__status")).toContainText("área de transferência");
-  const txt = await page.evaluate(() => navigator.clipboard.readText());
-  expect(txt).toContain("Plano Estratégico: R$ 5.000 por mês");
-  expect(txt).toContain("Visitas presenciais: até 3 por semana");
-  expect(txt).toContain("Artes e design: até 8 por mês");
-  expect(txt).toContain("Vídeos curtos: até 4 por mês");
-  expect(txt).toContain("Relatórios de resultados: Mensal com recomendações");
-  // trocar de plano atualiza o resumo e zera o estado do botão
-  await page.getByRole("radio", { name: /Básico R\$ 3\.200/ }).click();
+test("resumo do plano sem botão de copiar", async ({ page }) => {
+  await page.goto("/?plano=basico");
   await expect(page.getByTestId("resumo")).toContainText("Plano Básico");
-  await expect(page.locator(".resumo__copiar")).toHaveText("Copiar resumo do plano");
+  await expect(page.locator(".resumo__copiar")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Copiar/ })).toHaveCount(0);
 });
-
-test("copiar resumo: feedback de erro quando o navegador recusa", async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new Error("negado")) } });
-  });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Copiar resumo do plano" }).click();
-  await expect(page.locator(".resumo__copiar")).toHaveText("Não foi possível copiar");
-  await expect(page.locator(".resumo__status")).toContainText("copie manualmente");
-});
-
-/* ------------------------------------------------------------------ */
-/* navegação                                                           */
-/* ------------------------------------------------------------------ */
 
 test("apresentação: sem cabeçalho, rodapé ou links de salto; teclado avança e volta capítulos", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -390,7 +365,8 @@ test("campanhas: opções mudam o desenho de pavimentos", async ({ page }) => {
   await expect(cap).toHaveText("4 pavimentos");
   await page.getByRole("radio", { name: /Campanha ampliada/ }).click();
   await expect(cap).toHaveText("8 pavimentos");
-  await expect(page.locator("#campanhas")).toContainText("R$ 1.500");
+  await expect(page.locator("#campanhas")).toContainText("A negociar");
+  await expect(page.locator("body")).not.toContainText(/R\$\s?[12]\.500/);
   await expect(page.locator("#campanhas")).toContainText("aprovação prévia");
 });
 

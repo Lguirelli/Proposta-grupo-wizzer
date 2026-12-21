@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { CAMPANHAS, PLANOS, reais } from "../data/proposta";
+import { PLANOS, reais } from "../data/proposta";
 import { HairlineFigure } from "./HairlineFigure";
 
 const menor = Math.min(...PLANOS.map((p) => p.mensalidade));
@@ -72,7 +72,7 @@ export function Hero() {
         </li>
         <li>
           <p className="hero__fato-t">Campanhas sob demanda</p>
-          <p className="hero__fato-d">Produção adicional {CAMPANHAS.itens[0].precoPrefixo} {CAMPANHAS.itens[0].preco}, sempre com aprovação prévia.</p>
+          <p className="hero__fato-d">Produção adicional com valor negociado e aprovação prévia.</p>
         </li>
       </motion.ul>
     </section>

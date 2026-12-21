@@ -2549,3 +2549,19 @@ blockquote,
 [data-hairline] svg .eixo { stroke: var(--hl-lo); stroke-width: 0.6; }
 [data-hairline] svg .eixo.ac { stroke: var(--accent); stroke-width: 0.7; stroke-dasharray: 3 3; opacity: 0.75; }
 [data-hairline] svg .sil.hi { stroke: var(--hl-hi); stroke-width: 1.4; }
+
+/* Grade isométrica de fundo: a mesma malha em todos os desenhos, no ângulo deles */
+[data-hairline] svg .grade__l {
+  stroke: var(--hl-ink, #1c1c1c);
+  stroke-opacity: 0.09;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+[data-hairline] svg {
+  overflow: hidden;
+}
+/* na abertura o desenho não tem moldura: a malha se dissolve nas bordas */
+.hero__fig .hl__stage {
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+}

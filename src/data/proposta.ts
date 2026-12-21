@@ -288,8 +288,8 @@ export const CAMPANHAS = {
     "Lançamentos e campanhas costumam pedir mais materiais. Quando a demanda passar do escopo mensal, dá para contratar serviços adicionais mediante orçamento.",
   escopo: { id: "escopo", nome: "Escopo mensal", preco: "No plano", descricao: "O volume previsto em cada plano.", volume: 4 } as Campanha,
   itens: [
-    { id: "adicional", nome: "Campanha adicional", precoPrefixo: "a partir de", preco: reais(1500), descricao: "Para aumentos moderados de produção.", volume: 6 },
-    { id: "ampliada", nome: "Campanha ampliada", precoPrefixo: "a partir de", preco: reais(2500), descricao: "Para demandas maiores de produção.", volume: 8 },
+    { id: "adicional", nome: "Campanha adicional", preco: "A negociar", descricao: "Para aumentos moderados de produção.", volume: 6 },
+    { id: "ampliada", nome: "Campanha ampliada", preco: "A negociar", descricao: "Para demandas maiores de produção.", volume: 8 },
     { id: "especiais", nome: "Projetos especiais", preco: "Sob orçamento", descricao: "Valor conforme a complexidade.", volume: 10 },
   ] as Campanha[],
   exemplos: ["Vídeos especiais", "Animações e renders 3D", "Apresentações interativas", "Materiais de lançamento", "Captações adicionais", "Eventos"],
@@ -387,7 +387,7 @@ export const PERGUNTAS: Pergunta[] = [
     id: "lancamentos",
     pergunta: "Os planos incluem lançamentos?",
     resposta: [
-      "Os planos cobrem a produção mensal descrita na comparação. Se um lançamento pedir mais do que isso, é possível contratar uma campanha adicional (a partir de R$ 1.500), uma campanha ampliada (a partir de R$ 2.500) ou um projeto especial, sempre com aprovação prévia.",
+      "Os planos cobrem a produção mensal descrita na comparação. Se um lançamento pedir mais do que isso, é possível contratar uma campanha adicional, uma campanha ampliada ou um projeto especial. O valor de cada uma é negociado antes, e nada é cobrado sem aprovação prévia.",
     ],
   },
   {
@@ -444,22 +444,6 @@ export function resumoPlano(id: PlanoId) {
     "Prazo inicial sugerido de seis meses, com revisão após 90 dias.",
   ];
   return { plano: p, servicos, condicoes };
-}
-
-export function resumoTexto(id: PlanoId) {
-  const { plano, servicos, condicoes } = resumoPlano(id);
-  return [
-    `Proposta de marketing para a Wizzer Incorporadora`,
-    `Plano ${plano.nome}: ${reais(plano.mensalidade)} por mês`,
-    ``,
-    `Visitas presenciais: até ${plano.visitasSemana} por semana`,
-    `Artes e design: até ${plano.artesMes} por mês`,
-    `Vídeos curtos: até ${plano.videosMes} por mês`,
-    ...servicos.map((s) => `${s.servico}: ${s.valor}`),
-    ``,
-    `Condições:`,
-    ...condicoes.map((c) => `- ${c}`),
-  ].join("\n");
 }
 
 /* ------------------------------------------------------------------ */
