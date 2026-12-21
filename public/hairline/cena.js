@@ -51,7 +51,7 @@
     const dx = Math.abs(x1 - x0) > E, dy = Math.abs(y1 - y0) > E, dz = Math.abs(z1 - z0) > E;
     if (dx + dy + dz !== 1) return null;
     const ax = Math.min(x0, x1), bx = Math.max(x0, x1), ay = Math.min(y0, y1), by = Math.max(y0, y1), az = Math.min(z0, z1), bz = Math.max(z0, z1);
-    if (dz) return caixa(ax, ay, ax + w, ay + w, az, bz, 0.08, 3);
+    if (dz) return null; // vertical posts crowd a drawing: leave them out
     if (dx) return caixa(ax, ay, bx, ay + w, az, az + h, 0.08, 3);
     return caixa(ax, ay, ax + w, by, az, az + h, 0.08, 3);
   }
@@ -74,7 +74,7 @@
     const volume = (a, b, c, e, z0, nf) => {
       const z1 = z0 + nf * fh;
       out.push(caixa(a, b, c, e, z0, z1, 1.2, 2));
-      for (let i = 1; i < nf; i++) {
+      for (let i = 2; i < nf; i += 2) {
         const zi = z0 + i * fh;
         out.push(linha([[c, b, zi], [c, e, zi]]), linha([[a, e, zi], [c, e, zi]]));
       }

@@ -285,17 +285,17 @@ export interface Campanha {
 }
 
 export const CAMPANHAS = {
-  titulo: "Quando a demanda cresce, a produção acompanha.",
+  titulo: "A produção cresce com a demanda.",
   texto:
-    "Lançamentos e campanhas costumam pedir mais peças do que o mês prevê. Nesses períodos, a produção extra é combinada à parte, com escopo e valor definidos antes de começar.",
-  escopo: { id: "escopo", nome: "Mês regular", condicao: "Incluído no plano", descricao: "Visitas, artes e vídeos previstos no plano contratado.", volume: 4 } as Campanha,
+    "O plano cobre o mês regular. Em lançamentos e campanhas, a produção extra entra por etapas, com escopo e valor combinados antes de começar.",
+  escopo: { id: "escopo", nome: "Mês regular", condicao: "No plano", descricao: "O volume do plano contratado.", volume: 4 } as Campanha,
   itens: [
-    { id: "adicional", nome: "Campanha adicional", condicao: "Valor a combinar", descricao: "Um reforço pontual de peças e captações para uma ação.", volume: 6 },
-    { id: "ampliada", nome: "Campanha ampliada", condicao: "Valor a combinar", descricao: "Volume maior, para lançamentos e períodos de vendas intensas.", volume: 8 },
-    { id: "especiais", nome: "Projeto especial", condicao: "Valor a combinar", descricao: "Formatos fora da rotina, orçados de acordo com o escopo.", volume: 10 },
+    { id: "adicional", nome: "Campanha adicional", condicao: "A combinar", descricao: "Um reforço pontual para uma ação.", volume: 6 },
+    { id: "ampliada", nome: "Campanha ampliada", condicao: "A combinar", descricao: "Mais volume para lançamentos e períodos de vendas.", volume: 8 },
+    { id: "especiais", nome: "Projeto especial", condicao: "A combinar", descricao: "Formatos fora da rotina, orçados pelo escopo.", volume: 10 },
   ] as Campanha[],
-  exemplos: ["Vídeos especiais", "Animações e renders 3D", "Apresentações interativas", "Materiais de lançamento", "Captações adicionais", "Eventos"],
-  exemplosTitulo: "Exemplos de produção extra",
+  exemplos:
+    "Pode incluir vídeos especiais, animações e renders 3D, apresentações interativas, materiais de lançamento, captações adicionais e eventos.",
   aprovacao: "Nada fora do plano é produzido ou cobrado sem aprovação prévia da Wizzer.",
 };
 

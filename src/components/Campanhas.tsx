@@ -3,7 +3,7 @@ import { CAMPANHAS, type Campanha } from "../data/proposta";
 import { HairlineFigure } from "./HairlineFigure";
 
 /**
- * Quatro níveis de volume: o mês regular e três formatos combinados à parte. Escolher uma opção
+ * Uma escada de quatro níveis: o mês regular e três formatos combinados à parte. Escolher uma opção
  * acrescenta pavimentos ao prédio desenhado: o volume de produção cresce com a demanda.
  */
 export function Campanhas() {
@@ -21,7 +21,7 @@ export function Campanhas() {
           <p className="lead" data-reveal style={{ ["--i" as string]: 1 }}>
             {CAMPANHAS.texto}
           </p>
-          <div className="camp__ops" role="radiogroup" aria-label="Volume de produção">
+          <div className="camp__escada" role="radiogroup" aria-label="Volume de produção">
             {todas.map((c, i) => (
               <button
                 key={c.id}
@@ -29,7 +29,7 @@ export function Campanhas() {
                 role="radio"
                 aria-checked={sel === c.id}
                 tabIndex={sel === c.id ? 0 : -1}
-                className={`camp__op ${c.id === "escopo" ? "camp__op--base" : ""}`}
+                className="camp__degrau"
                 onClick={() => setSel(c.id)}
                 onKeyDown={(e) => {
                   const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
@@ -42,9 +42,9 @@ export function Campanhas() {
                 data-reveal
                 style={{ ["--i" as string]: i + 2 }}
               >
-                <span className="camp__op-nome">{c.condicao}</span>
-                <span className="camp__op-preco">{c.nome}</span>
-                <span className="camp__op-desc">{c.descricao}</span>
+                <span className="camp__d-nome">{c.nome}</span>
+                <span className="camp__d-cond">{c.condicao}</span>
+                <span className="camp__d-desc">{c.descricao}</span>
               </button>
             ))}
           </div>
@@ -60,14 +60,7 @@ export function Campanhas() {
             ler={(l) => `Pavimento ${Number(l.replace(/\D/g, ""))}`}
             rotulo={`Desenho de um prédio com ${atual.volume} pavimentos: quanto maior a demanda escolhida, mais pavimentos.`}
           />
-          <div className="camp__ex">
-            <h3 className="camp__ex-t">{CAMPANHAS.exemplosTitulo}</h3>
-            <ul>
-              {CAMPANHAS.exemplos.map((e) => (
-                <li key={e}>{e}</li>
-              ))}
-            </ul>
-          </div>
+          <p className="camp__ex">{CAMPANHAS.exemplos}</p>
         </div>
       </div>
     </section>

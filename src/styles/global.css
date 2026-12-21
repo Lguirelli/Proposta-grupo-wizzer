@@ -2588,3 +2588,107 @@ blockquote,
 .ext__foto {
   background: rgba(28, 28, 28, 0.045);
 }
+
+/* ==========================================================================
+   Sem fundos mais escuros: a página é uma folha só, sobre a grade.
+   Áreas grandes não têm tom próprio; o que precisa de contorno ganha uma linha.
+   ========================================================================== */
+.cap__bg,
+.cap--b .cap__bg,
+.fim__campo,
+.servicos__foto,
+.ext__foto,
+.atend__bloco--remoto,
+.atend__bloco--presencial,
+.limites {
+  background: transparent;
+}
+.hl {
+  --hl-fundo: transparent;
+}
+.limites,
+.atend__bloco--remoto,
+.atend__bloco--presencial,
+.resumo {
+  border: 1px solid var(--line);
+}
+
+/* Campanhas: uma escada de quatro níveis, sem cartões */
+.camp__escada {
+  margin-top: clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.camp__degrau {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  row-gap: 4px;
+  width: 100%;
+  padding: 18px 0 18px 20px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.camp__degrau::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s var(--ease-out);
+}
+.camp__degrau[aria-checked="true"]::before {
+  transform: scaleY(1);
+}
+.camp__d-nome {
+  font: 500 clamp(1.25rem, 1rem + 0.8vw, 1.625rem) / 1.15 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+.camp__degrau[aria-checked="true"] .camp__d-nome,
+.camp__degrau:hover .camp__d-nome {
+  color: var(--ink);
+}
+.camp__d-cond {
+  align-self: center;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.camp__degrau[aria-checked="true"] .camp__d-cond {
+  color: var(--accent-hi);
+  font-weight: 500;
+}
+.camp__d-desc {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.camp__degrau:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.camp__aviso {
+  margin-top: 24px;
+}
+.camp__fig {
+  align-content: center;
+  padding-top: 0;
+}
+.camp__fig .hl__stage {
+  width: 100%;
+}
+.camp__ex {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  max-width: 52ch;
+}
