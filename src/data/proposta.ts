@@ -147,11 +147,11 @@ export const COMPARACAO: LinhaComparacao[] = [
   {
     id: "trafego",
     servico: "Tráfego pago",
-    geral: false,
+    geral: true,
     valores: {
       basico: { destaque: "Sob orçamento" },
-      profissional: { destaque: "Gestão mensal" },
-      estrategico: { destaque: "Gestão mensal e campanhas" },
+      profissional: { destaque: "Sugestões" },
+      estrategico: { destaque: "Análise e propostas" },
     },
     detalhe: "Gestão de anúncios pagos para os empreendimentos. No Básico, esse serviço é orçado à parte. A verba dos anúncios não está incluída na mensalidade.",
   },

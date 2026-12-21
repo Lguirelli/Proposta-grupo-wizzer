@@ -102,7 +102,7 @@ test.describe("comparação responsiva", () => {
     // em cada linha, rótulo e três células na mesma altura, alinhados às colunas do cabeçalho
     const xsHead = await heads.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
     const n = await linhas(page).count();
-    expect(n).toBe(7);
+    expect(n).toBe(8);
     for (let i = 0; i < n; i++) {
       const cells = linhas(page).nth(i).locator("[role='cell']");
       const pos = await cells.evaluateAll((els) => els.map((e) => ({ x: Math.round(e.getBoundingClientRect().left), y: Math.round(e.getBoundingClientRect().top) })));
@@ -177,7 +177,7 @@ test.describe("comparação responsiva", () => {
 
 test("modos de comparação: visão geral, completa e diferenças (reversível)", async ({ page }) => {
   await page.goto("/");
-  await expect(linhas(page)).toHaveCount(7);
+  await expect(linhas(page)).toHaveCount(8);
   await page.getByRole("radio", { name: "Comparação completa" }).click();
   await expect(linhas(page)).toHaveCount(11);
   await page.getByRole("radio", { name: "Mostrar diferenças" }).click();
@@ -189,7 +189,7 @@ test("modos de comparação: visão geral, completa e diferenças (reversível)"
   await page.getByRole("button", { name: "Mostrar tudo" }).click();
   await expect(linhas(page)).toHaveCount(11);
   await page.getByRole("radio", { name: "Visão geral" }).click();
-  await expect(linhas(page)).toHaveCount(7);
+  await expect(linhas(page)).toHaveCount(8);
 });
 
 test("modos por teclado (setas no grupo)", async ({ page }) => {
@@ -206,7 +206,7 @@ test("detalhes de uma linha abrem e fecham sem esconder a comparação", async (
   await btn.click();
   await expect(btn).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#det-visitas")).toContainText("não acumulam");
-  await expect(linhas(page)).toHaveCount(7);
+  await expect(linhas(page)).toHaveCount(8);
   await btn.press("Enter");
   await expect(btn).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("#det-visitas")).toHaveCount(0);
