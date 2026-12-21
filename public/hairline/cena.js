@@ -92,9 +92,10 @@
   /** A tree: trunk and one canopy. */
   const arvore = (x, y, z = 0, h = 6) => [cil(x, y, 0.5, z, z + h * 0.5, 3), cil(x, y, h * 0.36, z + h * 0.5, z + h, 3)];
 
-  /** A tripod: three legs as strokes from the head down to the floor, and a head plate. */
+  /** A stand: a foot disc, a pole and a head plate. */
   const tripe = (x, y, z0, z1, r = 4) => [
-    ...[0, 1, 2].map((k) => { const ang = (k / 3) * Math.PI * 2 + 0.5; return linha([[x, y, z1], [x + Math.cos(ang) * r, y + Math.sin(ang) * r, z0]], 1); }),
+    cil(x, y, r * 0.6, z0, z0 + 0.6, 1),
+    cil(x, y, 0.45, z0 + 0.6, z1 - 0.6, 2),
     cil(x, y, 1.1, z1 - 0.6, z1, 1),
   ];
 
@@ -167,7 +168,12 @@
       const G = vivos.length, MIN = def.min ?? 1;
       const grupos = def.grupos.map((g) => ({ ...g, k: g.fixo ? -1 : vivos.indexOf(g), lift: tween(0), off: tween(0), shown: true, partes: [] }));
       const parts = [];
-      grupos.forEach((g) => g.pecas.forEach((p) => { const q = { ...p, g }; g.partes.push(q); parts.push(q); }));
+      // Strokes stay only where nothing moves: a group that lifts carries solids alone,
+      // so the only lines left are the fixed ground's reference lines and the grid.
+      grupos.forEach((g) => g.pecas.forEach((p) => {
+        if (p.t === "l" && !g.fixo) return;
+        const q = { ...p, g }; g.partes.push(q); parts.push(q);
+      }));
 
       // the camera, scaled so the most extreme pose (lifted, entering) fills the frame
       const C = Cam(def.az ?? 45, def.k ?? 0.5, 1);

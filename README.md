@@ -1,6 +1,6 @@
 # Proposta de marketing · Wizzer Incorporadora
 
-Página interativa, em formato de apresentação, com a proposta de prestação de serviços de marketing para a Wizzer Incorporadora: serviços, atendimento, comparação dos três planos, campanhas sob demanda, projetos extras, condições e um resumo do plano para copiar.
+Página interativa, em formato de apresentação, com a proposta de prestação de serviços de marketing para a Wizzer Incorporadora: serviços, atendimento, comparação dos três planos, campanhas sob demanda, projetos extras, condições e um resumo do plano escolhido.
 
 ## Publicar na Vercel
 
