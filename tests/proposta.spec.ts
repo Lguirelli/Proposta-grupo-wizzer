@@ -232,7 +232,7 @@ for (const [id, nome, preco] of [
 ] as const) {
   test(`seleção do plano ${nome} atualiza URL, comparação e resumo`, async ({ page }) => {
     await page.goto("/");
-    await page.locator(`.cmp__plano[data-plano='${id}'] .cmp__sel`).click();
+    await page.locator('.fim__op', { hasText: nome }).click();
     await expect(page).toHaveURL(new RegExp(`\\?plano=${id}`));
     await expect(page.locator(`.cmp__plano[data-plano='${id}']`)).toHaveClass(/is-sel/);
     await expect(page.locator(".cmp__plano.is-sel")).toHaveCount(1);
@@ -244,7 +244,7 @@ for (const [id, nome, preco] of [
 
   test(`carregamento direto com ?plano=${id}`, async ({ page }) => {
     await page.goto(`/?plano=${id}`);
-    await expect(page.locator(`.cmp__plano[data-plano='${id}'] .cmp__sel`)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(`.cmp__plano[data-plano='${id}']`)).toHaveClass(/is-sel/);
     await expect(page.getByTestId("resumo")).toContainText(`Plano ${nome}`);
   });
 }
@@ -262,8 +262,8 @@ test("parâmetro inválido não quebra a página e é limpo da URL", async ({ pa
 
 test("voltar e avançar do navegador percorrem as seleções", async ({ page }) => {
   await page.goto("/");
-  await page.locator(".cmp__plano[data-plano='basico'] .cmp__sel").click();
-  await page.locator(".cmp__plano[data-plano='estrategico'] .cmp__sel").click();
+  await page.locator(".fim__op", { hasText: "Básico" }).click();
+  await page.locator(".fim__op", { hasText: "Estratégico" }).click();
   await expect(page).toHaveURL(/plano=estrategico/);
   await page.goBack();
   await expect(page).toHaveURL(/plano=basico/);
@@ -467,4 +467,9 @@ test("acessibilidade básica: um h1, títulos em todas as seções, foco visíve
   expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
   const foco = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
   expect(foco).not.toBe("none");
+});
+
+test("comparação não tem botões de seleção", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".cmp__head button")).toHaveCount(0);
 });

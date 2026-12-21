@@ -59,7 +59,6 @@ export function Campanhas() {
           <HairlineFigure
             nome="pavimentos"
             valor={atual.volume}
-            className="hl--perto"
             legenda={`${atual.volume} pavimentos`}
             ler={(l) => `Pavimento ${Number(l.replace(/\D/g, ""))}`}
             rotulo={`Desenho de um prédio com ${atual.volume} pavimentos: quanto maior a demanda escolhida, mais pavimentos.`}

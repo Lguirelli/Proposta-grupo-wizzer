@@ -22,7 +22,7 @@ export default function App() {
         <Hero />
         <Capitulo id="servicos" tom="a"><Servicos /></Capitulo>
         <Capitulo id="atendimento" tom="b"><Atendimento /></Capitulo>
-        <Capitulo id="planos" tom="a"><Planos plano={plano} escolher={escolher} /></Capitulo>
+        <Capitulo id="planos" tom="a"><Planos plano={plano} /></Capitulo>
         <Capitulo id="campanhas" tom="a"><Campanhas /></Capitulo>
         <Capitulo id="extras" tom="b"><Extras /></Capitulo>
         <Capitulo id="condicoes" tom="a"><Condicoes /></Capitulo>

@@ -19,9 +19,6 @@ export function Hero() {
 
   return (
     <section className="hero" id="topo" ref={ref} aria-labelledby="hero-titulo">
-      <div className="hero__media" aria-hidden="true">
-        <HeroLinhas />
-      </div>
       <motion.div
         className="hero__fig"
         style={{ y }}
@@ -31,7 +28,7 @@ export function Hero() {
       >
         <HairlineFigure
           nome="quadra"
-          rotulo="Desenho isométrico de um conjunto de seis torres sobre um mesmo lote."
+          rotulo="Desenho isométrico de um conjunto de cinco torres sobre um mesmo lote."
           ler={(l) => l.replace("torre", "Torre")}
         />
       </motion.div>
@@ -79,20 +76,5 @@ export function Hero() {
         </li>
       </motion.ul>
     </section>
-  );
-}
-
-/** Linhas de cota sobre a foto: níveis de pavimento que se desenham na abertura e um prumo que segue o cursor. */
-function HeroLinhas() {
-  const niveis = [0.22, 0.38, 0.54, 0.7];
-  return (
-    <svg className="hero__linhas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-      {niveis.map((n, i) => (
-        <g key={n} style={{ ["--d" as string]: `${0.9 + i * 0.14}s` }}>
-          <line className="cota" x1="0" x2="1000" y1={n * 1000} y2={n * 1000} />
-          <line className="cota-tick" x1={968} x2={968} y1={n * 1000 - 9} y2={n * 1000 + 9} />
-        </g>
-      ))}
-    </svg>
   );
 }

@@ -17,7 +17,7 @@
   /** Strokes lying on a top surface at height z: rows along x. */
   const linhasTopo = (x0, y0, x1, y1, z, n, curta = -1) => seq(n).map((k) => { const y = y0 + ((y1 - y0) * (k + 0.5)) / n; return linha([[x0, y, z], [k === curta ? x0 + (x1 - x0) * 0.55 : x1, y, z]]); });
 
-  /* Abertura: a block of six towers on one lot, with its trees and lot lines. */
+  /* Abertura: five towers on one lot, spaced so each reads on its own. */
   const quadraDef = {
     lift: 9,
     entra: 22,
@@ -25,26 +25,15 @@
     marca: 2,
     ler: (k) => "torre " + (k + 1),
     grupos: [
-      {
-        fixo: true,
-        pecas: [
-          guia(-16, -16, 80, 64, 0, 8),
-          caixa(-8, -8, 72, 56, 0, 2.4, 3, 1),
-          linha([[-8, 21, 2.4], [72, 21, 2.4]]),
-          linha([[40, -8, 2.4], [40, 56, 2.4]]),
-          ...[4, 16, 27].flatMap((y) => arvore(68, y, 2.4, 6)),
-          ...[8, 22, 36].flatMap((x) => arvore(x, 51, 2.4, 6)),
-        ],
-      },
-      { nome: "A", pecas: torre(0, 0, 15, 14, 9, 5, 2.4, { recuo: 2 }) },
-      { nome: "B", pecas: torre(24, -2, 12, 12, 6, 5, 2.4) },
-      { nome: "C", pecas: torre(44, 2, 14, 15, 12, 5, 2.4, { recuo: 3 }) },
-      { nome: "D", pecas: torre(4, 28, 14, 12, 4, 5, 2.4) },
-      { nome: "E", pecas: torre(26, 24, 16, 14, 7, 5, 2.4, { recuo: 1 }) },
-      { nome: "F", pecas: torre(52, 34, 11, 11, 3, 5, 2.4) },
+      { fixo: true, pecas: [caixa(-10, -10, 74, 58, 0, 2.4, 3, 1)] },
+      { nome: "A", pecas: torre(0, 0, 14, 13, 8, 5, 2.4, { recuo: 2 }) },
+      { nome: "B", pecas: torre(26, -2, 12, 12, 5, 5, 2.4) },
+      { nome: "C", pecas: torre(48, 0, 14, 14, 11, 5, 2.4, { recuo: 3 }) },
+      { nome: "D", pecas: torre(6, 26, 14, 13, 4, 5, 2.4) },
+      { nome: "E", pecas: torre(36, 30, 15, 14, 7, 5, 2.4, { recuo: 1 }) },
     ],
   };
-  fig("quadra", "A block of towers on one lot: point at a tower and it lifts out of the block.", [3, 5, 6], T, quadraDef);
+  fig("quadra", "A block of towers on one lot: point at a tower and it lifts out of the block.", [3, 4, 5], T, quadraDef);
 
   /* Vídeos e fotos: a studio of wall panels, a model on its plinth, a softbox and a camera on tripods. */
   fig("estudio", "A studio set: a model on a plinth, a light and a camera aimed at it. Point at a piece to lift it.", [1, 2, 3], T, {

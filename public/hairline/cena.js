@@ -50,22 +50,32 @@
    * o: { ov, recuo, laje, passo (mullion spacing), cobertura (roof plant, default true) }
    */
   function torre(x0, y0, w, d, n, fh, z = 0, o = {}) {
-    const ov = o.ov ?? 1.2, recuo = o.recuo ?? 0, sl = o.laje ?? 1, passo = o.passo ?? 3.4;
+    // One body per volume, not a pile of floors: a base slab (structure), the
+    // glazed body (part), floor lines on the two faces the camera sees
+    // (detail), a roof slab. The top `recuo` floors step back as a second body.
+    const ov = o.ov ?? 1.2, recuo = Math.min(o.recuo ?? 0, n - 1), sl = o.laje ?? 1;
     const out = [];
-    let topo = null;
-    for (let i = 0; i < n; i++) {
-      const back = recuo && i >= n - recuo ? (i - (n - recuo) + 1) * 1.6 : 0;
-      const a = x0 + back * 0.4, b = y0 + back * 0.4, c = x0 + w - back, e = y0 + d - back * 0.6;
-      const zi = z + i * fh;
-      out.push(caixa(a - ov, b - ov, c + ov, e + ov, zi, zi + sl, 1.4, 1));
-      out.push(caixa(a, b, c, e, zi + sl, zi + fh, 1.2, 2));
-      out.push(...montantes(a, b, c, e, zi + sl, zi + fh, passo));
-      topo = [a, b, c, e, zi + fh];
+    const volume = (a, b, c, e, z0, nf) => {
+      const z1 = z0 + nf * fh;
+      out.push(caixa(a, b, c, e, z0, z1, 1.2, 2));
+      for (let i = 1; i < nf; i++) {
+        const zi = z0 + i * fh;
+        out.push(linha([[c, b, zi], [c, e, zi]]), linha([[a, e, zi], [c, e, zi]]));
+      }
+      return z1;
+    };
+    out.push(caixa(x0 - ov, y0 - ov, x0 + w + ov, y0 + d + ov, z, z + sl, 1.4, 1));
+    let zt = volume(x0, y0, x0 + w, y0 + d, z + sl, n - recuo);
+    let topo = [x0, y0, x0 + w, y0 + d];
+    if (recuo) {
+      const a = x0 + w * 0.12, b = y0 + d * 0.12, c = x0 + w * 0.72, e = y0 + d * 0.78;
+      out.push(caixa(x0 - ov * 0.4, y0 - ov * 0.4, x0 + w + ov * 0.4, y0 + d + ov * 0.4, zt, zt + sl * 0.6, 1.4, 1));
+      zt = volume(a, b, c, e, zt + sl * 0.6, recuo);
+      topo = [a, b, c, e];
     }
-    if (o.cobertura !== false && topo) {
-      const [a, b, c, e, zt] = topo, ww = c - a, dd = e - b;
-      out.push(caixa(a - ov, b - ov, c + ov, e + ov, zt, zt + sl, 1.4, 1));
-      out.push(caixa(a + ww * 0.25, b + dd * 0.25, a + ww * 0.62, b + dd * 0.7, zt + sl, zt + sl + fh * 0.45, 0.8, 3));
+    if (o.cobertura !== false) {
+      const [a, b, c, e] = topo;
+      out.push(caixa(a - ov * 0.5, b - ov * 0.5, c + ov * 0.5, e + ov * 0.5, zt, zt + sl, 1.4, 1));
     }
     return out;
   }
@@ -79,8 +89,8 @@
     return out;
   }
 
-  /** A tree: trunk and a stack of two canopies. */
-  const arvore = (x, y, z = 0, h = 6) => [cil(x, y, 0.5, z, z + h * 0.5, 3), cil(x, y, h * 0.42, z + h * 0.5, z + h * 0.8, 3), cil(x, y, h * 0.26, z + h * 0.8, z + h, 3)];
+  /** A tree: trunk and one canopy. */
+  const arvore = (x, y, z = 0, h = 6) => [cil(x, y, 0.5, z, z + h * 0.5, 3), cil(x, y, h * 0.36, z + h * 0.5, z + h, 3)];
 
   /** A tripod: three legs as strokes from the head down to the floor, and a head plate. */
   const tripe = (x, y, z0, z1, r = 4) => [
@@ -182,11 +192,11 @@
       const span = Math.max(bx[2] - bx[0], bx[3] - bx[1]) * 4;
       const reta = (x0, y0, z0, x1, y1, z1) => HL.open([P(x0, y0, z0), P(x1, y1, z1)]);
       const cons = mk("g", { class: "cons" }, root);
-      if (def.eixos !== false) {
+      if (def.eixos === true) {
         for (const x of [bx[0], bx[2]]) mk("path", { d: reta(x, bx[1] - span, 0, x, bx[3] + span, 0), class: "nf eixo" }, cons);
         for (const y of [bx[1], bx[3]]) mk("path", { d: reta(bx[0] - span, y, 0, bx[2] + span, y, 0), class: "nf eixo" }, cons);
       }
-      const ax = def.eixos === false ? null : [mk("path", { class: "nf eixo ac" }, cons), mk("path", { class: "nf eixo ac" }, cons), mk("path", { class: "nf eixo ac nivel" }, cons)];
+      const ax = def.eixos !== true ? null : [mk("path", { class: "nf eixo ac" }, cons), mk("path", { class: "nf eixo ac" }, cons), mk("path", { class: "nf eixo ac nivel" }, cons)];
       parts.filter((p) => p.t === "g").forEach((p) => {
         const ring = rrect(p.b[0], p.b[1], p.b[2], p.b[3], p.r, 14);
         p.el = mk("path", { d: poly(ringAt(P, ring, p.z[0])), class: "nf dash" }, p.g.fixo ? root : root);

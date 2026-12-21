@@ -11,7 +11,7 @@ interface Props {
 type Estado = "ocioso" | "ok" | "erro";
 const EASE = [0.32, 0.72, 0, 1] as const;
 /** Quantas torres o desenho do encerramento monta para cada plano. */
-const TORRES: Record<PlanoId, number> = { basico: 4, profissional: 5, estrategico: 6 };
+const TORRES: Record<PlanoId, number> = { basico: 3, profissional: 4, estrategico: 5 };
 
 async function copiar(texto: string) {
   if (navigator.clipboard && window.isSecureContext) {

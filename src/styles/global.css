@@ -577,8 +577,8 @@ button {
 .hero__linha {
   display:block;
   overflow:hidden;
-  padding-bottom:.06em;
-  margin-bottom:-.06em;
+  padding:.04em 0 .22em;
+  margin:-.04em 0 -.22em;
 }
 
 .hero__linha-in {
@@ -2407,16 +2407,6 @@ button {
 }
 
 /* Campanhas: o palco é maior que a moldura e recorta o lote vazio para aproximar o prédio */
-.hl--perto {
-  --hl-fundo: var(--bg-2);
-  aspect-ratio: 1 / 1.08;
-  overflow: hidden;
-}
-.hl--perto .hl__stage {
-  width: 170%;
-  margin-left: -35%;
-  margin-top: -10%;
-}
 
 /* Capa: título no alto à esquerda, torres à direita, fatos embaixo.
    O título mede pela própria coluna: "empreendimento." tem ~11,2em. */

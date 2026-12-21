@@ -24,7 +24,6 @@ const muda = (l: LinhaComparacao, i: number) => {
 
 interface Props {
   plano: PlanoId | null;
-  escolher: (id: PlanoId) => void;
 }
 
 /**
@@ -32,7 +31,7 @@ interface Props {
  * matriz em colunas (largo), grupos com os três planos lado a lado (médio) e
  * células empilhadas por categoria (estreito). Os dados vêm de COMPARACAO.
  */
-export function Planos({ plano, escolher }: Props) {
+export function Planos({ plano }: Props) {
   const [modo, setModo] = useState<Modo>("geral");
   const [detalhe, setDetalhe] = useState<string | null>(null);
   const [limites, setLimites] = useState(false);
@@ -109,11 +108,6 @@ export function Planos({ plano, escolher }: Props) {
                       <span className="cmp__pvis">
                         Até {p.visitasSemana} {p.visitasSemana > 1 ? "visitas" : "visita"} por semana
                       </span>
-                      <button type="button" className="cmp__sel" aria-pressed={sel} onClick={() => escolher(p.id)}>
-                        <Icone nome={sel ? "check_circle" : "radio_button_unchecked"} className="cmp__sel-ico" />
-                        {sel ? "Selecionado" : "Selecionar"}
-                        <span className="sr-only"> plano {p.nome}</span>
-                      </button>
                     </div>
                   );
                 })}
